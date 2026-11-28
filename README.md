@@ -19,7 +19,7 @@ Open `index.html` in a browser.
 
 ## Deploy to Vercel
 
-1. Import `simplybenuk/bramwellbell` as a new project.
+1. Import `Bramwell-Bell/bramwellbell` as a new project.
 2. Framework preset: **Other**. No build command.
 3. Add the purchased domain `bramwellbell.company` in Project → Settings → Domains.
 4. Follow Vercel's DNS instructions.
