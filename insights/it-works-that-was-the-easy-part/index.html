@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Daniel Mercer, Chief Technology Officer of Bramwell &amp; Bell, on building an AI system in an afternoon and rolling it out ever since.">
+<title>It works. That was the easy part. | Bramwell &amp; Bell Insights</title>
+<style>
+:root{--ink:#1b211f;--muted:#66706a;--paper:#f1efe8;--lime:#d8ff36;--line:#c9cdc4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 28px}header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}a:focus-visible{outline:3px solid #738800;outline-offset:4px}
+.article-head{background:var(--lime);padding:80px 0 70px;border-bottom:1px solid var(--ink)}.article-head h1{font-size:clamp(42px,6.4vw,92px);line-height:.96;letter-spacing:-.07em;margin:22px 0 24px;max-width:960px}.article-head .standfirst{font-size:21px;max-width:640px;margin:0}.byline{display:flex;align-items:center;gap:16px;margin-top:36px}.byline img{width:64px;height:64px;object-fit:cover;border:1px solid var(--ink);background:#d6dbd1}.byline strong{display:block;font-size:17px;letter-spacing:-.02em}.byline span{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.article{padding:70px 0 90px}.body{max-width:700px;font-size:19px;line-height:1.65}.body p{margin:0 0 1.15em}.body h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.05em;line-height:1.08;margin:1.8em 0 .6em}.body ol{padding-left:1.3em;margin:0 0 1.2em}.body li{margin-bottom:.8em}.body .lead{font-size:24px;font-weight:bold;letter-spacing:-.02em;line-height:1.4}.pull{border-left:4px solid var(--ink);padding-left:26px;margin:1.6em 0;font-size:28px;font-weight:bold;letter-spacing:-.03em;line-height:1.25}.bio{border-top:1px solid var(--ink);margin-top:2.4em;padding-top:18px;font-size:15px;color:var(--muted)}.back{display:inline-block;margin-top:40px;padding:14px 22px;border:1px solid var(--ink);font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.back:hover{background:var(--lime)}
+footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.article-head{padding:55px 0 50px}.article{padding:50px 0 70px}.body{font-size:17px}.body .lead{font-size:20px}.pull{font-size:23px}}@media(max-width:430px){.wrap{padding:0 18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}}
+.config{background:var(--ink);color:#f1efe8;padding:22px 24px;margin:1.4em 0;overflow-x:auto;font:16px/1.7 Consolas,Menlo,"Liberation Mono",monospace}.config .c{color:#b9c2b7}.config b{color:var(--lime);font-weight:normal}@media(max-width:430px){.config{font-size:13px;padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="/insights/">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="article-head"><div class="wrap">
+<div class="eyebrow">Leadership perspectives · December 2026</div>
+<h1>It works. That was the easy part.</h1>
+<p class="standfirst">On building an AI system in an afternoon, and rolling it out ever since.</p>
+<div class="byline"><img src="../../assets/daniel.webp" alt="Portrait of Daniel Mercer" onerror="this.style.display='none'"><div><strong>Daniel Mercer</strong><span>Chief Technology Officer</span></div></div>
+</div></div>
+<article class="article"><div class="wrap"><div class="body">
+<p class="lead">I was asked to write 700 words on our AI vision. I asked what the vision was. I was told that was what the 700 words were for.</p>
+<p>So I will describe something we have actually built, and what happened to it afterwards.</p>
+<p>In the summer, Graham wanted the minutes of our meetings summarised by AI. This is a reasonable thing to want. You take a transcript, you give it to a language model with clear instructions, and you check what comes back against what was said. I had it running by about four o'clock.</p>
+<p>That was in July. We are now in phase two of the rollout.</p>
+<h2>The defect</h2>
+<p>The summary has three headings: Discussion, Actions and Decisions. In its first month the system processed 41 meetings. Under Decisions, it returned nothing, 41 times.</p>
+<p>This was logged as a defect and marked high priority. I went back through the transcripts by hand, which took considerably longer than building the system.</p>
+<p class="pull">It was not a defect.</p>
+<p>I wrote this up and presented it. There was a good discussion. The heading has since been renamed Themes, and the ticket was closed as resolved.</p>
+<h2>The chair</h2>
+<p>Readers of <a href="/insights/the-meeting-before-the-meeting/">Graham's article</a> will know that he asked who chairs our AI agents. I said this was not really how it works, and was invited to bring that view to the steering group. I did. It was item nine. We got to item six.</p>
+<p>The question came back the following month, so I added a line to the configuration file.</p>
+<pre class="config" tabindex="0" aria-label="Configuration file"><code>agent: minutes-summary
+schedule: weekdays, 18:00
+retries: 3
+<span class="c"># not read by anything</span>
+<b>chair: Graham P. Scale</b></code></pre>
+<p>I explained in the release notes that no part of the system reads that line. Graham thanked me for getting it over the line. Helen has asked for a deputy chair, to cover annual leave.</p>
+<p>It is the only feature we have shipped with no bugs.</p>
+<h2>Things I would tell another CTO</h2>
+<p>I was asked for three principles. These are just things that have gone wrong.</p>
+<ol>
+<li><strong>Find out what happens when it is wrong.</strong> It will be, and it will sound exactly as sure of itself as when it is right. Decide who checks it before you decide what colour the button is.</li>
+<li><strong>Use the smallest thing that does the job.</strong> I have been asked for an AI agent four times this quarter. Two of them were a spreadsheet. One was a reminder to ring somebody.</li>
+<li><strong>Write down what it is not for.</strong> Our summariser is for minutes. In September somebody asked it whether they should move to Stamford. It gave three themes and an action.</li>
+</ol>
+<h2>On the pace of change</h2>
+<p>People ask how I keep up with it all. The models do improve quickly, and some of what they can do now is remarkable. I would have been delighted to have this ten years ago.</p>
+<p>The rest of the job moves at the usual speed. Someone needs access to a folder. The person who can grant it is on a course. The course is about agility.</p>
+<h2>The vision</h2>
+<p>The feedback on my first draft was that it should close on an inspiring picture of the future.</p>
+<p>The backups ran last night. I restored one this morning to make sure, and everything was there.</p>
+<p class="bio">Daniel Mercer is Chief Technology Officer of Bramwell &amp; Bell. He was asked for a fun fact and has said he will come back to us.</p>
+<a class="back" href="/insights/">← All insights</a>
+</div></div></article>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell & Bell. All strategic rights reserved.</span><span>Bramwell & Bell and its leadership team are fictional. This article is a work of satire.</span></div></div></footer>
+</body>
+</html>
