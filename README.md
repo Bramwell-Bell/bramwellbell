@@ -6,7 +6,7 @@ A fictional British technology company, founded in 2026. Corporate satire in the
 
 ## V1
 
-- Static, responsive single-page website
+- Static, responsive website: a homepage plus one folder per page, each with its own `index.html`
 - HTML, CSS and a tiny amount of JavaScript
 - No dependencies, API keys, build tools or database
 - Fictional CEO Graham P. Scale
@@ -15,7 +15,7 @@ A fictional British technology company, founded in 2026. Corporate satire in the
 
 ## Run
 
-Open `index.html` in a browser.
+Run `python3 -m http.server` in this folder and open http://localhost:8000. Links point at folders, so opening `index.html` directly shows the page but not the ones it links to.
 
 ## Deploy to Vercel
 
@@ -28,7 +28,7 @@ Open `index.html` in a browser.
 
 - Replace the placeholder `enquiries@bramwellbell.company` link with a real working mailbox or contact method.
 - Confirm the domain's DNS and SSL certificate.
-- Add product portfolio links when the first demo launches.
+- When a page is added, link it from the homepage navigation and footer, and from `products/index.html` if it is a product.
 - Keep the fiction disclosure; the company and its headquarters are fictional.
 
 ## Creative direction
