@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Due Course is AI-assisted approval management from Bramwell &amp; Bell. Submit a request, secure four signatures and receive a decision, in due course.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Due Course | Approval management by Bramwell &amp; Bell">
+<meta property="og:description" content="The AI decides in 0.4 seconds. We take it from there.">
+<title>Due Course | Approval Management by Bramwell &amp; Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5d6761;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}
+.brand span{font-weight:400;color:#6b756f}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
+.navlinks a{text-decoration:none}
+.navlinks a:hover,.navlinks a:focus{text-decoration:underline}
+.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid #738800;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+
+.intro{padding:56px 0 44px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.intro h1{font-size:clamp(55px,8vw,112px);line-height:.94;letter-spacing:-.075em;margin:0}
+.intro p{font-size:19px;color:#47514b;margin:0;max-width:440px}
+
+.app{border:1px solid var(--ink);background:var(--card);margin-bottom:95px;scroll-margin-top:92px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#f6f6f1;margin:0}
+.stats div{padding:15px 24px;border-left:1px solid #414b45}
+.stats div:first-child{border-left:0}
+.stats dt{font-size:13px;color:#c4ccc2}
+.stats dd{margin:2px 0 0;font-size:24px;font-weight:bold;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats dd.warn{color:var(--lime)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.main{padding:38px 40px 42px;min-height:560px}
+.side{border-left:1px solid var(--line);padding:30px 28px;background:#e9ebe2}
+.side h2{font-size:16px;letter-spacing:-.01em;margin:0 0 10px}
+.side section+section{margin-top:28px}
+
+.verdict{background:var(--lime);padding:16px 18px}
+.verdict strong{display:block;font-size:30px;letter-spacing:-.05em;line-height:1.1}
+.verdict span{font-size:14px}
+.signs{list-style:none;margin:0;padding:0}
+.signs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #bfc6bb;font-size:15px}
+.signs b{font-weight:normal;color:var(--muted)}
+.signs .signed b{font-weight:bold;color:var(--ink);background:var(--lime);padding:0 8px}
+.log{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto;font-size:14px;line-height:1.45}
+.log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:7px 0;border-top:1px solid #bfc6bb}
+.log span{color:var(--muted)}
+.chase{width:100%;margin-top:16px;padding:12px;border:1px solid var(--ink);background:transparent;font-weight:bold;font-size:14px}
+.chase:hover{background:var(--card)}
+.chase-note{font-size:14px;margin:10px 0 0;min-height:3em}
+
+.main h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.06em;line-height:1.04;margin:0 0 14px}
+.main p{margin:0 0 1em;max-width:620px}
+fieldset{border:0;padding:0;margin:26px 0 0}
+legend{font-weight:bold;padding:0;margin-bottom:9px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts label{position:relative;display:flex;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{flex:1;border:1px solid #98a297;padding:13px 14px;font-size:15px;line-height:1.35;background:var(--card)}
+.opts label:hover span{border-color:var(--ink)}
+.opts input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts small{display:block;font-size:14px;opacity:.75;margin-top:2px}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);background:transparent;font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{background:var(--lime);color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+.from{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.from img,.from .sys{width:76px;height:76px;object-fit:cover;background:#d6dbd1;border:1px solid var(--ink);flex:none}
+.from .sys{display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:-.06em;background:var(--lime)}
+.from h2{font-size:25px;letter-spacing:-.045em;line-height:1.1;margin:0 0 3px}
+.from span{font-size:14px;color:var(--muted)}
+.msg{font-size:18px}
+.msg p{max-width:640px}
+.choices{display:grid;gap:10px;margin-top:26px;max-width:680px}
+.choices button{text-align:left;border:1px solid var(--ink);background:var(--paper);padding:15px 18px;font-weight:bold;line-height:1.35}
+.choices button:hover{background:var(--lime)}
+.you{margin:26px 0;padding:13px 18px;background:#dce0d6;max-width:640px}
+.you b{display:block;font-size:14px;font-weight:normal;color:var(--muted)}
+.effect{font-size:15px;color:var(--muted)}
+
+.stamp{display:inline-block;border:3px solid var(--ink);padding:14px 22px;transform:rotate(-2deg);text-align:center;font-weight:900;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.03em;line-height:1.1;margin:4px 0 30px}
+.stamp.good{background:var(--lime)}
+.receipt{margin:26px 0 0;max-width:620px}
+.receipt div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #a6afa4;padding:10px 0}
+.receipt dt{color:#526056}
+.receipt dd{margin:0;font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
+.copy-note{font-size:14px;margin-top:12px!important;min-height:1.5em}
+
+.register{background:#dce0d6;padding:75px 0}
+.register h2,.about h2{font-size:clamp(38px,5vw,66px);letter-spacing:-.065em;line-height:1;margin:0 0 18px}
+.register>.wrap>p{max-width:560px;margin:0}
+.outcomes{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
+.outcomes li{border-top:1px solid #a6afa4;padding:15px 0;display:flex;justify-content:space-between;gap:20px}
+.outcomes b{font-size:19px;letter-spacing:-.03em}
+.outcomes span{color:#526056;white-space:nowrap}
+.outcomes .no b{color:#526056;font-weight:normal}
+.about{padding:80px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.about p{font-size:18px;max-width:520px}
+.quote{border-left:4px solid var(--ink);padding-left:26px;margin:32px 0 0;font-size:26px;font-weight:bold;letter-spacing:-.03em;line-height:1.3}
+.quote small{display:block;font-size:14px;font-weight:normal;letter-spacing:0;margin-top:14px}
+.fact{border-top:1px solid #a6afa4;padding:19px 0;display:flex;justify-content:space-between;align-items:baseline;gap:25px}
+.fact strong{font-size:25px;letter-spacing:-.04em;text-align:right;line-height:1.15}
+.fact span{color:#526056}
+footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px}
+.footer-bottom{display:flex;justify-content:space-between;gap:15px 40px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}
+.footer-bottom span:last-child{max-width:640px}
+
+@media(max-width:900px){.panes{grid-template-columns:1fr}.main{min-height:0}.side{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.intro{grid-template-columns:1fr;gap:20px;padding:40px 0 32px}.app{margin-bottom:65px}.stats{grid-template-columns:1fr 1fr}.stats div{padding:11px 20px}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid #414b45}.main{padding:28px 22px 32px}.side{padding:26px 22px}.opts{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:35px}.outcomes{grid-template-columns:1fr}.register,.about{padding:60px 0}}
+@media(max-width:430px){.wrap{padding:0 18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}.msg{font-size:17px}.from img,.from .sys{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&amp;</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="../../#insights">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="wrap">
+  <div class="intro">
+    <h1>Due Course.</h1>
+    <p>AI-assisted approval management. The AI reaches a decision in 0.4 seconds. We take it from there.</p>
+  </div>
+
+  <div class="app" id="app">
+    <dl class="stats">
+      <div><dt>Working days elapsed</dt><dd id="s-days">0 of 40</dd></div>
+      <div><dt>Value of request</dt><dd id="s-value">£6.49</dd></div>
+      <div><dt>Cost of approval</dt><dd id="s-cost">£0</dd></div>
+      <div><dt>Colleagues copied in</dt><dd id="s-cc">0</dd></div>
+    </dl>
+    <div class="panes">
+      <div class="main" id="main"><noscript><p>Due Course requires JavaScript. A request to remove this requirement is awaiting approval.</p></noscript></div>
+      <aside class="side" aria-label="Request status">
+        <section><h2>AI recommendation</h2><div class="verdict"><strong id="ai">Awaiting request</strong><span id="ai-note">Usually takes 0.4 seconds.</span></div></section>
+        <section><h2>Signatures required</h2><ul class="signs" id="signs"></ul></section>
+        <section><h2>Audit trail</h2><ol class="log" id="log" tabindex="0" aria-label="Audit trail"></ol>
+          <button class="chase" id="chase" type="button" hidden>Request an update</button>
+          <p class="chase-note" id="chase-note" role="status"></p></section>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<section class="register" aria-labelledby="reg-title"><div class="wrap">
+  <h2 id="reg-title">Outcomes register.</h2>
+  <p id="reg-note"></p>
+  <ol class="outcomes" id="outcomes"></ol>
+</div></section>
+
+<section class="about" aria-labelledby="about-title"><div class="wrap about-grid">
+  <div><h2 id="about-title">Decisions,<br>given time.</h2>
+    <p>Artificial intelligence has removed the delay from decision-making. In doing so, it has also removed the part where people are consulted.</p>
+    <p>Due Course puts that part back.</p>
+    <div class="quote">“A quick decision is a slow decision that nobody has checked.”<small>Helen Cartwright, Chief Operating Officer</small></div></div>
+  <div>
+    <div class="fact"><span>Time taken by the AI</span><strong>0.4 seconds</strong></div>
+    <div class="fact"><span>Time allowed thereafter</span><strong>40 working days</strong></div>
+    <div class="fact"><span>Approvers per request</span><strong>Four</strong></div>
+    <div class="fact"><span>Minimum request value</span><strong>None</strong></div>
+    <div class="fact"><span>Approval status of Due Course</span><strong>Pending</strong></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell &amp; Bell. All strategic rights reserved.</span><span>Bramwell &amp; Bell, its leadership team and Due Course are fictional, and this page is a work of satire. No AI is used here, nothing you choose leaves your browser, and nothing will be ordered.</span></div></div></footer>
+
+<script>
+(() => {
+'use strict';
+const LIMIT = 40, STORE = 'bb-due-course-outcomes';
+const $ = id => document.getElementById(id);
+
+const ITEMS = {
+  stapler: {
+    label: 'One stapler', price: 6.49, name: 'stapler',
+    risk: 'the unplanned attachment of documents that should have remained separate',
+    existing: 'There is a stapler on the second floor. It is allocated to Finance until 2028.',
+    feeling: 'A stapler holds things together. I wonder whether that is something you feel you have been doing alone.',
+    drawer: 'I have three staplers in my drawer. Nobody has ever asked where they came from. Do you want one?',
+    graham: 'I stapled my own documents for many years. I know what is being asked of us here.',
+    group: 'Fastenings', delivery: 'It is black, as specified, and it works.',
+    next: 'Staples are a separate category and require a new request.'
+  },
+  plant: {
+    label: 'One small desk plant', price: 8, name: 'desk plant',
+    risk: 'growth outside the approved footprint',
+    existing: 'There is already a plant in reception. It is available for viewing by all colleagues.',
+    feeling: 'It is a big step, bringing a living thing into a team without a line manager.',
+    drawer: 'There is a spare one on my windowsill. It has been thriving since I took it off the asset register. Do you want it?',
+    graham: 'I have nothing against plants. I have simply seen what happens when they are not chaired.',
+    group: 'Foliage', delivery: 'It is small, as specified, and it is alive.',
+    next: 'Water is a separate category and requires a new request.'
+  },
+  teaspoon: {
+    label: 'One teaspoon', price: 1.2, name: 'teaspoon',
+    risk: 'removal from the kitchen without a forwarding address',
+    existing: 'There is a teaspoon in the kitchen. It is signed out until the end of the financial year.',
+    feeling: 'People often say “teaspoon” when what they mean is “belonging”.',
+    drawer: 'I have nine teaspoons in my desk. I am not proud of it. Do you want one?',
+    graham: 'One teaspoon is a request. Two is cutlery. I need to know which conversation we are having.',
+    group: 'Cutlery', delivery: 'It is a teaspoon, as specified.',
+    next: 'Tea is a separate category and requires a new request.'
+  }
+};
+const REASONS = {
+  broken: ['The previous one broke', i => `I am sorry to hear about the previous ${i.name}. I have no record of it breaking. Breakages should be reported in advance, where practicable.`],
+  job: ['I need it to do my job', () => '“I need it to do my job” is an unusually direct justification. I have asked for a second opinion on it.'],
+  strategy: ['It supports our strategy', () => 'Thank you for linking this to our strategy. I could not establish which strategy, but that is normal at this stage.']
+};
+const URGENCY = {
+  routine: ['Routine', 'Standard scrutiny', 1],
+  important: ['Important', 'Additional scrutiny', 4],
+  urgent: ['Urgent', 'Full scrutiny', 10]
+};
+const PEOPLE = {
+  helen: ['Helen Cartwright', 'Chief Operating Officer'],
+  sophie: ['Sophie Bennett', 'Head of People & Culture'],
+  daniel: ['Daniel Mercer', 'Chief Technology Officer'],
+  graham: ['Graham P. Scale', 'Founder & Chief Executive Officer'],
+  system: ['Due Course', 'Automated notice']
+};
+
+/* Each choice: say, reply, days, cost, cc, then optionally sign / note (a leader), set (a flag),
+   log (audit entry), and next (scene id) or end (outcome id). */
+const SCENES = {
+  helen: {
+    who: 'helen',
+    text: (s, i) => [REASONS[s.reason][1](i),
+      'I see the AI has recommended approval. I have noted that as a view.',
+      `Before I sign, I would need to be comfortable with the risks. The principal one, as I see it, is ${i.risk}.`],
+    choices: () => [
+      { say: 'Complete a full risk assessment.', reply: ['Eleven pages. Thank you.', 'I have signed, on the understanding that somebody will read it.'],
+        days: 4, cost: 310, cc: 2, sign: 'helen', log: 'Risk assessment filed. Helen signed.', next: 'sophie' },
+      { say: 'Point out that the AI has already approved it.', reply: ['The AI is not on the schedule of delegated authority. We did consider adding it, but it was unable to attend the induction.', 'I have noted your request and passed it forward unsigned.'],
+        days: 2, cost: 140, cc: 3, note: 'helen', log: 'Helen noted the request.', next: 'sophie' },
+      { say: 'Ask whether there is one you could share.', reply: [(s, i) => i.existing, 'I have added you to the waiting list. You are third. I have passed your request forward unsigned, so that both processes can run at once.'],
+        days: 6, cost: 220, cc: 4, note: 'helen', set: 'waiting', log: 'Joined the waiting list, in third place.', next: 'sophie' }
+    ]
+  },
+  sophie: {
+    who: 'sophie',
+    text: (s, i) => ['Hi! I look after the human side of approvals.',
+      i.feeling,
+      'Before I sign, how is the process making you feel, on a scale of one to five? Please avoid three. It affects the average.'],
+    choices: (s, i) => [
+      { say: 'Five.', reply: ['That is lovely to hear, and it has lifted our quarterly engagement score by 0.2.', 'Signed! You will be invited to say it again in the anonymous survey, where we will look out for you.'],
+        days: 2, cost: 95, cc: 1, sign: 'sophie', log: 'Employee is engaged. Sophie signed.', next: 'daniel' },
+      { say: `Honestly, I would just like the ${i.name}.`, reply: ['Thank you for being so open. I have logged that as a theme.', 'I would not want to sign while you are feeling this way, but I have booked us a listening session. I will do most of the talking, so there is nothing to prepare.'],
+        days: 5, cost: 260, cc: 3, note: 'sophie', log: 'Honesty identified as a theme.', next: 'daniel' },
+      { say: 'Suggest that patience like this deserves recognition.', reply: ['I completely agree. I have nominated you for something.', 'It would be a conflict of interest to sign for a nominee, so I have noted your request instead. I am so pleased for you.'],
+        days: 3, cost: 180, cc: 6, note: 'sophie', set: 'nominated', log: 'Employee nominated for recognition.', next: 'daniel' }
+    ]
+  },
+  daniel: {
+    who: 'daniel',
+    text: () => ['I built the AI part. It reads the request, checks the budget and says yes. It takes 0.4 seconds.',
+      'Everything after that was added in a workshop.',
+      'What do you actually need from me?'],
+    choices: (s, i) => [
+      { say: 'Just a signature, please.', reply: ['Done.', 'That was the process I originally proposed.'],
+        days: 1, cost: 12, cc: 0, sign: 'daniel', log: 'Daniel signed.', next: 'form' },
+      { say: 'A full technical review.', reply: [`There is no technical component to a ${i.name}. I will need a week to write that up in the correct template.`, 'Signed. Appendix C is blank because nobody has ever opened an Appendix C.'],
+        days: 8, cost: 1150, cc: 5, sign: 'daniel', log: 'Technical review found nothing technical. Daniel signed.', next: 'form' },
+      { say: 'Is there another way to do this?', reply: ['Is anyone copied in on this? No?', (s, i) => i.drawer],
+        days: 0, cost: 0, cc: 0, log: 'Conversation with Daniel. No minutes available.', next: 'drawer' }
+    ]
+  },
+  drawer: {
+    who: 'daniel',
+    text: () => ['To be clear, this would not be an approval. It would just be you having one.'],
+    choices: (s, i) => [
+      { say: `Take the ${i.name}.`, reply: ['Good. Carry it like you have always had it.'], days: 0, cost: 0, cc: 0, log: 'Request went quiet.', end: 'informal' },
+      { say: 'Decline, and continue through the proper channels.', reply: ['Fair enough. I respect that. I do not understand it, but I respect it.', 'I have signed.'],
+        days: 1, cost: 12, cc: 0, sign: 'daniel', log: 'Daniel signed, with sympathy.', next: 'form' }
+    ]
+  },
+  form: {
+    who: 'system',
+    text: s => ['Your request was submitted on Form DC-1. While it was being considered, Form DC-1 was replaced by Form DC-1a.',
+      'The new form replaces the word “item” with the word “asset”. All other wording is unchanged and must be entered again.',
+      ...(s.waiting ? ['Separately, you are now fourth on the waiting list.'] : [])],
+    choices: s => [
+      ...(s.signs.helen === 'signed' ? [
+        { say: 'Resubmit on Form DC-1a.', reply: ['Thank you. Your signatures have been carried over. Each signatory has been written to, to confirm that no action is required, and asked to acknowledge this.'],
+          days: 3, cost: 175, cc: 4, log: 'Resubmitted on Form DC-1a.', next: 'graham' }
+      ] : [
+        { say: 'Resubmit on Form DC-1a, with a full risk assessment for Helen.', reply: ['Thank you. Helen Cartwright has reviewed your risk assessment and signed.', 'She has asked us to say that she never doubted it would arrive.'],
+          days: 6, cost: 485, cc: 5, sign: 'helen', log: 'Resubmitted on DC-1a. Helen signed.', next: 'graham' },
+        { say: 'Resubmit on Form DC-1a, as it is.', reply: ['Thank you. Your request has been carried over, along with everything that was wrong with it.'],
+          days: 3, cost: 175, cc: 4, log: 'Resubmitted on Form DC-1a.', next: 'graham' }
+      ]),
+      { say: 'Continue on the original form and hope nobody notices.', reply: ['Your decision to continue on Form DC-1 has been recorded.', 'No action will be taken at this stage.'],
+        days: 1, cost: 40, cc: 1, set: 'oldForm', log: 'Continued on a superseded form.', next: 'graham' },
+      { say: 'Buy one yourself and claim it back.', reply: ['We understand you have made alternative arrangements.', 'Expenses are also handled by Due Course.'],
+        days: 1, cost: 60, cc: 2, log: 'Item purchased privately.', end: 'expenses' }
+    ]
+  },
+  graham: {
+    who: 'graham',
+    text: (s, i) => [s.urgency === 'urgent' ? 'I see this one is marked urgent. I have therefore given it more time.' : 'This reached my desk on Tuesday. I have been living with it since.',
+      i.graham,
+      'I am minded to be supportive. But I would not want to support something without getting everyone round a table.'],
+    choices: () => [
+      { say: 'Agree, and offer to circulate an agenda.', reply: ['Now that is initiative.', 'My assistant has found an hour. There will be a short call beforehand to agree what the hour is for.'],
+        days: 7, cost: 890, cc: 6, log: 'Meeting scheduled. Pre-meeting scheduled.', next: 'meeting' },
+      { say: 'Ask whether it could be an email.', reply: ['It could not.', 'I have noted the question, and I have noted who asked it.'],
+        days: 3, cost: 150, cc: 4, note: 'graham', log: 'Email proposed. Graham noted the request.', end: 'decide' },
+      { say: 'Suggest this is really a wider question for the business.', reply: ['I was hoping somebody would say that.', 'It needs a steering group. And a steering group needs someone with a clear personal connection to the subject.'],
+        days: 5, cost: 640, cc: 9, log: 'Wider question identified.', next: 'group' }
+    ]
+  },
+  meeting: {
+    who: 'graham',
+    text: (s, i) => [`Thank you all for making the time. We come to item six, the ${i.name}. We have four minutes, as item one was the agenda.`,
+      'I have read the paper, or had it described to me. Is there anything you would like to add before I reflect?'],
+    choices: () => [
+      { say: 'Thank Graham for his leadership on this.', reply: ['Well. One does what one can.', 'I am content. Let the minutes show that I was decisive.'],
+        days: 2, cost: 1240, cc: 4, sign: 'graham', log: 'Graham was decisive. Graham signed.', end: 'decide' },
+      { say: 'Ask for a decision today.', reply: ['And you shall have one. I have decided that the decision should be taken outside the meeting.', 'Let us give everyone eleven minutes back.'],
+        days: 3, cost: 1240, cc: 5, note: 'graham', log: 'Decision taken to take the decision elsewhere.', end: 'decide' },
+      { say: 'Observe that this raises wider questions.', reply: ['It does. I have thought so since item two.', 'It needs a steering group. And a steering group needs someone with a clear personal connection to the subject.'],
+        days: 3, cost: 1240, cc: 9, log: 'Wider question identified.', next: 'group' }
+    ]
+  },
+  group: {
+    who: 'graham',
+    text: (s, i) => [`I would like you to chair the ${i.group} Steering Group.`,
+      'It is a real opportunity. There is no budget, and it is in addition to your current duties, but you would have a standing item.'],
+    choices: () => [
+      { say: 'Accept the chair.', reply: ['Splendid. I will let you tell your family first.'], days: 2, cost: 720, cc: 8, log: 'Employee appointed chair.', end: 'chair' },
+      { say: 'Decline, and ask only for a signature.', reply: ['I see. That is disappointing, but it is honest.', 'I will not sign today. I will note it, warmly.'],
+        days: 2, cost: 90, cc: 2, note: 'graham', log: 'Chair declined. Graham noted the request, warmly.', end: 'decide' }
+    ]
+  }
+};
+
+const OUTCOMES = {
+  full: { title: 'Approved in full', good: true, head: i => `You have a ${i.name}.`,
+    text: i => [`All four signatures were obtained, on the correct form, within the time allowed. Your ${i.name} was ordered that afternoon and arrived the next morning.`, i.delivery, i.next] },
+  principle: { title: 'Approved in principle', head: () => 'Everyone agrees with you.',
+    text: i => [`The leadership team is supportive of the ${i.name} as a concept. In the absence of all four signatures, it has been approved in principle.`, 'A principle cannot be collected from the post room. A certificate will be issued in due course.'] },
+  returned: { title: 'Returned to sender', head: () => 'Somebody noticed.',
+    text: () => ['Your request was complete, considered and on the wrong form. It has been returned to you with our thanks.', 'Please resubmit it on Form DC-1b, which was introduced this morning in response to your request.'] },
+  recognition: { title: 'Recognised', head: () => 'Congratulations.',
+    text: i => [`You did not receive the ${i.name}. You have, however, been named Colleague of the Month for Patience.`, 'Your photograph will be displayed in the corridor. A frame has been requested, and is with Helen for a risk assessment.'] },
+  chair: { title: 'Promoted', head: i => `You are now Interim Chair, ${i.group}.`,
+    text: i => [`The ${i.group} Steering Group meets fortnightly and reports to itself. Your first agenda item is a request from a colleague for a ${i.name}.`, 'You have asked them for a risk assessment.'] },
+  informal: { title: 'Resolved informally', good: true, head: i => `You have a ${i.name}. We did not see you.`,
+    text: i => ['This outcome does not exist. It has been recorded here in error.', `Your original request remains open. At its next review, the leadership team will commend you on how well you have coped without a ${i.name}.`] },
+  expenses: { title: 'Purchased privately', head: () => 'You have made alternative arrangements.',
+    text: i => [`You bought the ${i.name} yourself, at lunchtime, in four minutes. You then submitted a claim for ${money(i.price)}.`, 'Your claim has been received by Due Course. The AI has recommended approval. It is now with Helen.'] },
+  lapsed: { title: 'Lapsed', head: () => 'Your request has reached the end of its journey.',
+    text: i => ['Requests lapse after 40 working days, to keep the average approval time under 40 working days.', `As you have managed for this long without the ${i.name}, the need is considered to have been met.`] }
+};
+const CHASE = [
+  'Thank you for requesting an update. This has added one working day.',
+  'Your request for an update is itself awaiting approval. One working day has been added.',
+  'An update will be provided when there is something to update. One working day has been added.',
+  'Helen has been told that you are keen. One working day has been added.',
+  'We have noticed a pattern of enthusiasm. One working day has been added.'
+];
+
+let s;
+const item = () => ITEMS[s.item];
+function money(n) { return '£' + n.toLocaleString('en-GB', n % 1 || n < 100 && n > 0 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+const paras = list => list.map(t => el('p', { textContent: typeof t === 'function' ? t(s, item()) : t }));
+
+/* Outcomes seen are kept in this browser only. Storage may be unavailable, so fall back to memory. */
+let seen = [];
+try { const v = JSON.parse(localStorage.getItem(STORE)); if (Array.isArray(v)) seen = v.filter(k => Object.hasOwn(OUTCOMES, k)); } catch (e) {}
+function remember(id) {
+  if (!seen.includes(id)) seen.push(id);
+  try { localStorage.setItem(STORE, JSON.stringify(seen)); } catch (e) {}
+  drawRegister();
+}
+function drawRegister() {
+  const keys = Object.keys(OUTCOMES);
+  $('reg-note').textContent = seen.length === keys.length
+    ? 'You have reached every available outcome. This has been noted, and will be raised with your line manager.'
+    : `A request can conclude in eight ways. You have reached ${["none", "one", "two", "three", "four", "five", "six", "seven"][seen.length]} of them. Titles are released once an outcome has been experienced.`;
+  $('outcomes').replaceChildren(...keys.map(k => seen.includes(k)
+    ? el('li', {}, el('b', { textContent: OUTCOMES[k].title }), el('span', { textContent: 'Reached' }))
+    : el('li', { className: 'no' }, el('b', { textContent: 'Title withheld' }), el('span', { textContent: 'Not yet reached' }))));
+}
+
+function log(text) { s.log.push([s.days, text]); }
+function drawStatus() {
+  $('s-days').textContent = `${s.days} of ${LIMIT}`;
+  $('s-days').className = s.days >= 30 ? 'warn' : '';
+  $('s-value').textContent = money(item().price);
+  $('s-cost').textContent = '£' + s.cost.toLocaleString('en-GB');
+  $('s-cc').textContent = s.cc;
+  $('ai').textContent = s.started ? 'Approve' : 'Awaiting request';
+  $('ai-note').textContent = s.started ? (s.days > 1 ? `Unchanged for ${plural(s.days, 'working day')}.` : 'Decided in 0.4 seconds.') : 'Usually takes 0.4 seconds.';
+  const words = { signed: 'Signed', noted: 'Noted' };
+  $('signs').replaceChildren(...Object.keys(s.signs).map(k =>
+    el('li', { className: s.signs[k] }, el('span', { textContent: PEOPLE[k][0] }), el('b', { textContent: words[s.signs[k]] || 'Pending' }))));
+  $('log').replaceChildren(...(s.log.length ? s.log.slice().reverse().map(([d, t]) =>
+    el('li', {}, el('span', { textContent: 'Day ' + d }), el('div', { textContent: t }))) : [el('li', {}, el('span', { textContent: 'Day 0' }), el('div', { textContent: 'Nothing has happened yet.' }))]));
+  $('chase').hidden = !s.started || s.over;
+}
+function show(focus, ...nodes) {
+  $('main').replaceChildren(...nodes);
+  drawStatus();
+  if (!focus) return;
+  focus.tabIndex = -1;
+  focus.focus({ preventScroll: true });
+  const r = focus.getBoundingClientRect();
+  if (r.top < 90 || r.top > innerHeight * .6) {
+    const y = r.top + scrollY - 130;
+    scrollTo({ top: y });
+  }
+}
+function add(c) { s.days = Math.min(LIMIT, s.days + c.days); s.cost += c.cost; s.cc += c.cc; }
+
+function start(focus) {
+  s = { item: 'stapler', reason: 'broken', urgency: 'routine', days: 0, cost: 0, cc: 0, chases: 0, started: false, over: false,
+    signs: { helen: '', sophie: '', daniel: '', graham: '' }, log: [] };
+  $('chase-note').textContent = '';
+  const group = (key, legend, entries) => el('fieldset', {}, el('legend', { textContent: legend }),
+    el('div', { className: 'opts' }, ...entries.map(([v, a, b]) => {
+      const input = el('input', { type: 'radio', name: key, value: v, checked: s[key] === v });
+      input.onchange = () => { s[key] = v; drawStatus(); };
+      return el('label', {}, input, el('span', {}, a, ...(b ? [el('small', { textContent: b })] : [])));
+    })));
+  const h = el('h2', { textContent: 'What do you need?' });
+  const form = el('form', {},
+    h, el('p', { textContent: 'Complete Form DC-1 below. You will need four signatures within 40 working days.' }),
+    group('item', 'Item requested', Object.entries(ITEMS).map(([k, v]) => [k, v.label, money(v.price)])),
+    group('reason', 'Business justification', Object.entries(REASONS).map(([k, v]) => [k, v[0]])),
+    group('urgency', 'Priority', Object.entries(URGENCY).map(([k, v]) => [k, v[0], v[1]])),
+    el('div', { className: 'actions' }, el('button', { type: 'submit', className: 'btn primary', textContent: 'Submit for approval' })));
+  form.onsubmit = e => { e.preventDefault(); submit(); };
+  show(focus && h, form);
+}
+function submit() {
+  s.started = true;
+  log('Form DC-1 received. AI recommended approval.');
+  const extra = URGENCY[s.urgency][2];
+  add({ days: extra, cost: 45, cc: 1 });
+  log(s.urgency === 'routine' ? 'Forwarded to four people for confirmation.' : `Marked ${s.urgency}. Held for ${extra} days of additional scrutiny.`);
+  const h = el('h2', { textContent: 'Your request has been approved by the AI.' });
+  show(h, h, ...paras([
+    'It took 0.4 seconds. It found the request reasonable, affordable and clearly explained.',
+    ...(s.urgency === 'routine' ? [] : [`As you marked it ${s.urgency}, we then held it for ${extra} working days so that it could be looked at properly.`]),
+    'It will now be confirmed by the four members of our leadership team, starting with Helen.']),
+    next('Continue', () => scene('helen')));
+}
+const next = (label, fn) => el('div', { className: 'actions' }, el('button', { type: 'button', className: 'btn primary', textContent: label, onclick: fn }));
+
+function sender(who) {
+  const [name, role] = PEOPLE[who];
+  const h = el('h2', { textContent: name });
+  const pic = who === 'system' ? el('div', { className: 'sys', textContent: 'DC', ariaHidden: 'true' }) : el('img', { src: `../../assets/${who}.webp`, alt: '', onerror() { this.remove(); } });
+  return [h, el('div', { className: 'from' }, pic, el('div', {}, h, el('span', { textContent: `${role}, working day ${s.days}` })))];
+}
+function scene(id) {
+  const sc = SCENES[id], [h, from] = sender(sc.who);
+  show(h, from, el('div', { className: 'msg' }, ...paras(sc.text(s, item()))),
+    el('div', { className: 'choices', role: 'group', ariaLabel: 'Your response' },
+      ...sc.choices(s, item()).map(c => el('button', { type: 'button', textContent: c.say, onclick: () => choose(sc.who, c) }))));
+}
+function choose(who, c) {
+  add(c);
+  if (c.sign) s.signs[c.sign] = 'signed';
+  if (c.note) s.signs[c.note] = 'noted';
+  if (c.set) s[c.set] = true;
+  log(c.log);
+  $('chase-note').textContent = '';
+  const [h, from] = sender(who);
+  const used = c.days || c.cost ? `${plural(c.days, 'working day')} and £${c.cost.toLocaleString('en-GB')} of management time were used.` : 'No time was recorded.';
+  show(h, from, el('div', { className: 'you' }, el('b', { textContent: 'You' }), c.say),
+    el('div', { className: 'msg' }, ...paras(c.reply)), el('p', { className: 'effect', textContent: used }),
+    next(c.end ? 'See the outcome' : 'Continue', () => {
+      if (c.end && c.end !== 'decide') finish(c.end);
+      else if (s.days >= LIMIT) finish('lapsed');
+      else if (c.end) finish(decide());
+      else scene(c.next);
+    }));
+}
+function decide() {
+  if (s.oldForm) return 'returned';
+  if (Object.values(s.signs).every(v => v === 'signed')) return 'full';
+  return s.nominated ? 'recognition' : 'principle';
+}
+function finish(id) {
+  const o = OUTCOMES[id], i = item();
+  s.over = true;
+  log('Outcome: ' + o.title.toLowerCase() + '.');
+  $('chase-note').textContent = '';
+  const h = el('h2', { textContent: o.head(i) });
+  const signed = Object.values(s.signs).filter(v => v === 'signed').length;
+  const rows = [['Value of request', money(i.price)], ['Cost of considering it', '£' + s.cost.toLocaleString('en-GB')],
+    ['Time taken by the AI', '0.4 seconds'], ['Time taken thereafter', plural(s.days, 'working day')],
+    ['Signatures obtained', `${signed} of 4`], ['Colleagues copied in', s.cc]];
+  const note = el('p', { className: 'copy-note' });
+  note.setAttribute('role', 'status');
+  const summary = `I requested ${i.label.toLowerCase()} (${money(i.price)}) through Bramwell & Bell's Due Course.\n\nAI decision: approve, in 0.4 seconds.\nHuman decision: ${o.title.toLowerCase()}, after ${plural(s.days, 'working day')} and £${s.cost.toLocaleString('en-GB')} of management time.\n\nhttps://www.bramwellbell.company/products/approvals/`;
+  const copy = el('button', { type: 'button', className: 'btn', textContent: 'Copy for your records' });
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(summary); note.textContent = 'Copied. Please file it somewhere appropriate.'; }
+    catch (e) { note.style.whiteSpace = 'pre-line'; note.textContent = 'Your browser declined to copy this. The full text is below.\n\n' + summary; }
+  };
+  remember(id);
+  show(h, el('div', { className: 'stamp' + (o.good ? ' good' : ''), textContent: o.title }), h, ...paras(o.text(i)),
+    el('dl', { className: 'receipt' }, ...rows.map(([a, b]) => el('div', {}, el('dt', { textContent: a }), el('dd', { textContent: b })))),
+    el('div', { className: 'actions' }, el('button', { type: 'button', className: 'btn primary', textContent: 'Submit a new request', onclick: () => start(true) }), copy), note);
+}
+$('chase').onclick = () => {
+  const text = CHASE[s.chases++ % CHASE.length];
+  add({ days: 1, cost: 35, cc: 1 });
+  log('Update requested. None available.');
+  if (s.days >= LIMIT) return finish('lapsed');
+  $('chase-note').textContent = text;
+  drawStatus();
+};
+drawRegister();
+start(false);
+})();
+</script>
+</body>
+</html>
