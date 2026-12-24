@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Preliminary schedules the meeting before your meeting, and the meeting before that. Agendas, attendees and minutes included. By Bramwell &amp; Bell.">
+<meta property="og:title" content="Preliminary | Bramwell &amp; Bell">
+<meta property="og:description" content="Every meeting deserves a meeting. Enter yours and Preliminary will schedule the rest.">
+<meta property="og:type" content="website">
+<title>Preliminary: pre-meeting scheduling software | Bramwell & Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5d6761;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #738800;outline-offset:4px}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);background:none;font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.btn.primary{background:var(--ink);color:#fff}.btn:hover{background:var(--lime);color:var(--ink)}
+.hero{padding-top:80px;padding-bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.hero h1{font-size:clamp(50px,6.6vw,96px);line-height:.94;letter-spacing:-.075em;margin:24px 0 28px}.hero p{max-width:470px;font-size:19px;color:#47514b;margin:0 0 1em}.hero .small{font-size:14px;color:var(--muted)}
+form{background:var(--lime);padding:30px;box-shadow:10px 12px 0 #d4d5c9}form h2{font-size:32px;letter-spacing:-.05em;line-height:1.05;margin:10px 0 22px}.field{margin-bottom:17px}.field label,.field .label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.field input,.field select{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--ink);border-radius:0;background:#fff}.row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}.hint{font-size:13px!important;margin:5px 0 0!important;color:var(--ink)!important}.check{display:flex;gap:11px;align-items:flex-start;margin:4px 0 22px;font-size:15px}.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink);flex:none}form .btn{width:100%}form .btn:hover{background:#fff}.error{font-weight:bold;margin:0 0 14px!important;color:var(--ink)!important;font-size:15px!important}
+.results{background:#dce0d6;padding:85px 0 95px}.results h2,.plain h2{font-size:clamp(38px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:15px 0 18px;overflow-wrap:anywhere}.results h2:focus{outline:none}.lede{max-width:680px;font-size:18px;margin:0 0 34px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:0 0 34px}.stats div{padding:18px 18px 18px 0}.stats dt{font-size:13px;color:#4b564e}.stats dd{margin:0 0 3px;font-size:clamp(25px,3vw,38px);font-weight:900;letter-spacing:-.05em;line-height:1.1}
+.schedule{list-style:none;margin:0;padding:0;display:grid;gap:10px}.schedule details{background:var(--card);border:1px solid var(--ink)}.schedule .is-main details{background:#fff;border-width:3px}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px 1fr auto 20px;gap:22px;align-items:center;padding:20px 24px}summary::-webkit-details-marker{display:none}summary:hover{background:var(--lime)}.when strong{display:block;font-size:20px;letter-spacing:-.04em;line-height:1.2}.when span,.where{font-size:14px;color:#4b564e}.name{display:block;font-size:23px;font-weight:bold;letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere}.pill{border:1px solid currentColor;padding:4px 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:bold;white-space:nowrap}.pill.retro{background:var(--ink);color:#fff}.sign{font-size:24px;line-height:1}.sign:before{content:"+"}details[open] .sign:before{content:"\2212"}details[open] summary{border-bottom:1px solid var(--line)}
+.detail{display:grid;grid-template-columns:1fr 1.25fr;gap:50px;padding:28px 24px 34px;overflow-wrap:anywhere}.detail h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}.detail h3:not(:first-child){margin-top:30px}.detail p{margin:0 0 12px}.lines{list-style:none;padding:0;margin:0}.lines li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:9px 0}.lines li>span:last-child{color:#4b564e;text-align:right;flex:0 1 48%}.agenda li>span:last-child{flex:none}.minutes{counter-reset:m;list-style:none;margin:0;padding:0}.minutes li{counter-increment:m;position:relative;padding-left:34px;margin-bottom:12px}.minutes li:before{content:counter(m) ".";position:absolute;left:0;font-weight:bold}
+.after{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.status{min-height:1.6em;margin:18px 0 0;font-weight:bold;max-width:720px}
+.plain{padding:90px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:35px}.steps div{border-top:1px solid var(--ink);padding-top:18px}.steps h3{font-size:27px;letter-spacing:-.05em;line-height:1.1;margin:0 0 10px}.steps p{margin:0;color:#47514b}
+.voices{background:var(--ink);color:#f1efe8;padding:75px 0}.voices .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end}.voices blockquote{margin:0}.voices p{font-size:clamp(25px,3.3vw,42px);font-weight:bold;letter-spacing:-.045em;line-height:1.15;margin:0 0 22px}.voices blockquote+blockquote p{font-size:22px;letter-spacing:-.03em;line-height:1.3}.voices footer{background:none;padding:0;display:flex;align-items:center;gap:14px;font-size:14px;color:#c5ccc2}.voices img{width:52px;height:52px;object-fit:cover}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}.faq dl{margin:0}.faq dt{font-weight:bold;font-size:20px;letter-spacing:-.03em;border-top:1px solid #a6afa4;padding-top:18px}.faq dd{margin:7px 0 22px;color:#47514b}
+body>footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px;border-top:1px solid #515b54}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}.footer-bottom span:last-child{max-width:720px}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.hero,.steps,.voices .wrap,.faq{grid-template-columns:1fr}.hero{padding-top:55px;padding-bottom:65px;gap:35px}.results,.plain{padding:60px 0}.stats{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr;gap:30px;padding:22px 18px 26px}summary{grid-template-columns:1fr 20px;gap:9px 14px;padding:18px}.when,.what,.pill{grid-column:1}.pill{justify-self:start}.sign{grid-column:2;grid-row:1}.when strong{display:inline;margin-right:8px;font-size:17px}.steps{gap:28px}.faq{gap:20px}}
+@media(max-width:430px){.wrap{padding-left:18px;padding-right:18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}form{padding:22px 18px}.row{grid-template-columns:1fr 1fr}.row .field:first-child{grid-column:1/-1}.after .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.hero,.after,.status,.plain,.voices,.sign{display:none!important}.results{background:none;padding:0}.schedule{display:block}.schedule li{margin-bottom:14px}.detail{gap:30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="../../#insights">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div><div class="eyebrow">Preliminary · Workplace productivity</div><h1>Every meeting deserves a meeting.</h1>
+<p>Preliminary is pre-meeting scheduling software. Tell it about your meeting, and it will arrange the pre-meeting, the pre-pre-meeting and any earlier discussions your organisation requires.</p>
+<p>Rooms, attendees, agendas and minutes are included. The minutes are prepared in advance, so that everyone knows what they are going to agree.</p>
+<p class="small">Your details stay in this browser tab. They are not sent to Bramwell &amp; Bell, although Graham has asked.</p></div>
+<form id="form" novalidate>
+<div class="eyebrow">Meeting notification form</div><h2>Which meeting are you preparing for?</h2>
+<div class="field"><label for="title">Title of meeting</label><input id="title" maxlength="70" autocomplete="off" value="Q1 budget review" aria-describedby="error"></div>
+<div class="row"><div class="field"><label for="date">Date</label><input id="date" type="date" required></div><div class="field"><label for="time">Start</label><input id="time" type="time" value="10:00" required></div><div class="field"><label for="length">Length</label><select id="length"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option></select></div></div>
+<div class="field"><label for="purpose">Purpose</label><select id="purpose"><option value="decision">To make a decision</option><option value="update">To provide an update</option><option value="ideas">To generate ideas</option><option value="unclear">Not yet established</option></select></div>
+<div class="field"><label for="people">Colleagues attending (optional)</label><input id="people" maxlength="240" autocomplete="off" placeholder="Priya, Tom, Alison from Finance" aria-describedby="people-hint"><p class="hint" id="people-hint">Separate names with commas. Up to eight.</p></div>
+<div class="field"><label for="depth">Level of preparation</label><select id="depth"><option value="2">Proportionate (2 pre-meetings)</option><option value="3" selected>Thorough (3 pre-meetings)</option><option value="4">Robust (4 pre-meetings)</option></select></div>
+<label class="check"><input type="checkbox" id="email"><span>This meeting could have been an email</span></label>
+<p class="error" id="error" role="alert" hidden></p>
+<button class="btn primary" type="submit">Schedule the pre-meetings</button>
+</form></div>
+
+<section class="results" id="results" aria-labelledby="results-title" hidden><div class="wrap">
+<div class="eyebrow">Your preparation schedule</div><h2 id="results-title" tabindex="-1"></h2><p class="lede" id="lede"></p>
+<dl class="stats" id="stats"></dl><ol class="schedule" id="schedule"></ol>
+<div class="after"><button class="btn primary" id="more" type="button">Add an earlier pre-meeting</button><button class="btn" id="ics" type="button">Download calendar file</button><button class="btn" id="copy" type="button">Copy the minutes</button><button class="btn" id="print" type="button">Print for the file</button></div>
+<p class="status" id="status" role="status"></p>
+</div></section>
+
+<section class="plain" aria-labelledby="how"><div class="wrap"><div class="eyebrow">How it works</div><h2 id="how">Prepared.<br>Then prepared for.</h2><div class="steps">
+<div><h3>You have a meeting</h3><p>Preliminary asks for the title, the time and the purpose. If the purpose has not been established, a meeting will be arranged to establish it.</p></div>
+<div><h3>We work backwards</h3><p>Each meeting is preceded by another, at which the people attending agree how it will go. Weekends and bank holidays in England are respected.</p></div>
+<div><h3>Everyone arrives aligned</h3><p>By the time your meeting begins, there should be nothing left to discuss. The full time remains booked.</p></div>
+</div></div></section>
+
+<section class="voices" aria-label="From the leadership team"><div class="wrap">
+<blockquote><p>“I have never been surprised in a meeting. I put that down to the four meetings beforehand.”</p><footer><img src="../../assets/graham.webp" alt=""><span>Graham P. Scale<br>Founder &amp; Chief Executive Officer</span></footer></blockquote>
+<blockquote><p>“It subtracts days from a date. I have been asked to call that the engine.”</p><footer><img src="../../assets/daniel.webp" alt=""><span>Daniel Mercer<br>Chief Technology Officer</span></footer></blockquote>
+</div></section>
+
+<section class="plain" aria-labelledby="faq"><div class="wrap faq"><div><div class="eyebrow">Common questions</div><h2 id="faq">Raised in advance.</h2></div><dl>
+<dt>Does Preliminary use artificial intelligence?</dt><dd>Not at present. It is on the agenda.</dd>
+<dt>What if there isn't time for all the pre-meetings?</dt><dd>Any pre-meeting that no longer fits will be held retrospectively, on a Tuesday, after the meeting it was intended to prepare for.</dd>
+<dt>How can minutes be written before a meeting has taken place?</dt><dd>Helen Cartwright, our Chief Operating Officer, found that minutes written afterwards contained a number of discrepancies.</dd>
+<dt>Can I decline a pre-meeting?</dt><dd>Yes. A short meeting will be arranged to understand why.</dd>
+<dt>Will the calendar file work in my calendar?</dt><dd>Yes. It is a standard file for Outlook, Google Calendar and Apple Calendar. It adds the meetings to your own diary and invites nobody, so colleagues will need to be told in person.</dd>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell & Bell. All strategic rights reserved.</span><span>Bramwell & Bell, its leadership team and its products are fictional, and this page is a work of satire. The scheduler does work. Please check with your colleagues before using it.</span></div></div></footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var MAX=6, state=null;
+// Working days between each pre-meeting and the one it prepares for.
+var SLOTS=[null,{gap:1,at:[14,0],room:'Meeting Room 1'},{gap:1,at:[11,0],room:'Meeting Room 2'},{gap:2,at:[15,0],room:'The small room'},{gap:1,at:[9,30],room:'Meeting Room 2'},{gap:2,at:[16,0],room:'The small room'},{gap:1,at:[8,45],room:'Kitchen (standing)'}];
+
+/* Dates. All times are local to the visitor. */
+function day(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function at(d,t){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),t[0],t[1])}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function pad(n){return String(n).padStart(2,'0')}
+function weekend(d){return d.getDay()===0||d.getDay()===6}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
+var holidays={};
+function bankHolidays(y){
+  if(holidays[y])return holidays[y];
+  var set={},e=easter(y);
+  function add(d){while(weekend(d)||set[key(d)])d=day(d,1);set[key(d)]=1}
+  function monday(m,last){var d=last?new Date(y,m+1,0):new Date(y,m,1);while(d.getDay()!==1)d=day(d,last?-1:1);add(d)}
+  add(new Date(y,0,1));add(day(e,-2));add(day(e,1));monday(4);monday(4,true);monday(7,true);add(new Date(y,11,25));add(new Date(y,11,26));
+  return holidays[y]=set;
+}
+function working(d){return !weekend(d)&&!bankHolidays(d.getFullYear())[key(d)]}
+function shift(d,n){var s=n<0?-1:1;n=Math.abs(n);while(n){d=day(d,s);if(working(d))n--}return d}
+function tuesday(d,n){do{d=day(d,1);if(d.getDay()===2&&working(d))n--}while(n);return d}
+function fmt(d,o){return new Intl.DateTimeFormat('en-GB',o).format(d)}
+function longDate(d){return fmt(d,{weekday:'long'})+' '+fmt(d,{day:'numeric',month:'long'})}
+function clock(d){return pad(d.getHours())+':'+pad(d.getMinutes())}
+function span(m){var h=Math.floor(m/60),r=m%60;return [h?h+' hr':'',r?r+' min':''].filter(Boolean).join(' ')||'0 min'}
+
+/* Words */
+var PURPOSE={
+ decision:{item:'The decision',done:'The decision was taken. It had been agreed on ',late:'The decision was deferred to the pre-meeting, to be held on ',brief:'agree what will be decided'},
+ update:{item:'The update',done:'The update was given. Those present had already heard it on ',late:'The update was noted. It will be explained at the pre-meeting on ',brief:'hear the update, so that nobody is hearing it for the first time'},
+ ideas:{item:'Open discussion of ideas',done:'Ideas were invited. The meeting selected the idea agreed on ',late:'Ideas were invited. The preferred idea will be identified at the pre-meeting on ',brief:'agree which ideas colleagues will have'},
+ unclear:{item:'Purpose of the meeting',done:'The purpose of the meeting was discussed. Attendees relied on the understanding reached on ',late:'The purpose of the meeting was discussed. It will be established at the pre-meeting on ',brief:'agree a purpose, or wording that suggests one'}
+};
+function orderName(n){return n===0?'Meeting':n<=3?(n===1?'Pre-meeting':'Pre-'.concat('pre-'.repeat(n-1),'meeting')):'Pre-meeting, '+['','','','','fourth','fifth','sixth'][n]+' order'}
+function lower(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+
+function content(m,s){
+  var p=PURPOSE[s.purpose],next=m.n>0?s.byOrder[m.n-1]:null,prev=s.byOrder[m.n+1],who=s.people[0]||'the meeting organiser';
+  var on=function(x){return longDate(x.start)};
+  if(m.n===-1)return{aim:'To establish whether “'+s.title+'” could have been an email.',
+    agenda:[['Welcome',1],['Reading of the email that could have been sent',2],['Discussion of the email',4],['Tone',2]],
+    minutes:['The email was read aloud. It took forty seconds.','Colleagues agreed that it was clear, and asked for a meeting to go through it.','The Chair concluded that the meeting could not have been an email, as there had been a meeting.','The email will be circulated for information.'],
+    actions:[['Send the email',who,'Once approved']]};
+  if(m.n===0){
+    var pre=s.byOrder[1];
+    return{aim:'The meeting itself, as notified.',
+    agenda:[['Welcome and apologies',1],['Minutes of the pre-meeting',2],[p.item,3],['Any other business (as submitted at the pre-meeting)',1]],
+    minutes:[(pre.retro?'The minutes of the pre-meeting were approved, subject to it taking place.':'The minutes of the pre-meeting were approved without amendment.'),(pre.retro?p.late:p.done)+on(pre)+'.','There were no questions. The Chair thanked colleagues for not having any.','There was no other business. The remaining time was used.'],
+    actions:[['Arrange a further meeting',who,'By close of play'],['Circulate these minutes again','Helen Cartwright','After the meeting']]};
+  }
+  var c=[null,
+   {aim:'To '+p.brief+' at “'+s.title+'”.',
+    agenda:[['Welcome and apologies',1],['Minutes of the pre-pre-meeting',2],[p.item+' (in confidence)',4],['Who will speak, and in what order',3],['Agreed facial expressions',1]],
+    minutes:['The Chair reminded colleagues that this was not the meeting.',p.item+' was considered in full, so that it can be considered briefly on '+on(next)+'.','Daniel Mercer asked whether the matter was now settled. The Chair confirmed that it was, and that the meeting would go ahead.','Colleagues agreed to appear open-minded.'],
+    actions:[['Prepare a spontaneous question',who,'Before the meeting'],['Rehearse opening remarks','Graham P. Scale','Before the meeting']]},
+   {aim:'To agree what should not be raised at the pre-meeting.',
+    agenda:[['Welcome',1],['Topics to be avoided',3],['Topics to be taken offline',2],['Whether to mention this meeting',1]],
+    minutes:['Three topics were identified as unhelpful. They have not been minuted.','Daniel Mercer suggested sending a short message instead. The suggestion was taken offline.','It was agreed that the pre-meeting on '+on(next)+' should not be told that this meeting took place.','Helen Cartwright will circulate these minutes to everyone.'],
+    actions:[['Speak to Daniel','Sophie Bennett','Before the pre-meeting'],['Book a larger room','Helen Cartwright','Before the pre-meeting']]},
+   {aim:'To confirm who needs to attend the pre-pre-meeting.',
+    agenda:[['Review of the invitation list',2],['Colleagues who may feel left out',2],['Colleagues who may feel included',1],['Date of next meeting',1]],
+    minutes:['The invitation list was reviewed. Those present were found to be the correct people.','Sophie Bennett reported that colleagues feel valued when invited, and relieved when not. Both were recorded as engagement.','The next meeting was confirmed for '+on(next)+'. It had already been confirmed.'],
+    actions:[['Notify colleagues who are not required','Sophie Bennett','Sensitively']]},
+   {aim:'To approve the terms of reference for the pre-meetings.',
+    agenda:[['Definition of “pre”',2],['Terms of reference',4],['Version control',2]],
+    minutes:['Helen Cartwright presented version 0.4 of the terms of reference. Colleagues had prepared using version 0.3.','The meeting adopted version 0.3 and asked for it to be renumbered 0.5.','Daniel Mercer asked how many more of these there would be. The Chair said that would depend on preparation.'],
+    actions:[['Renumber the terms of reference','Helen Cartwright','Before '+on(next)]]},
+   {aim:'To consider whether the meeting is necessary.',
+    agenda:[['The case for the meeting',3],['The case against (Daniel Mercer, two minutes)',1],['Number of meetings already booked',1]],
+    minutes:['Daniel Mercer presented the case against. It was well received.','The Chair noted that '+(s.meetings.length-1)+' other meetings now depended on the meeting going ahead.','It was agreed that the meeting is necessary.'],
+    actions:[['Thank Daniel for his contribution','Sophie Bennett','In due course']]},
+   {aim:'To agree a date for the first meeting.',
+    agenda:[['Introductions',2],['Diaries',3]],
+    minutes:['Colleagues introduced themselves. They have worked together for some time.','No date could be found on which everyone was free, owing to meetings.','It was agreed to proceed.'],
+    actions:[['Circulate a poll of possible dates','Helen Cartwright','Before the dates pass']]}
+  ][m.n];
+  if(m.retro){
+    c.minutes=['This meeting was held after the meeting it was called to prepare for. The Chair confirmed that preparation remains valuable at any stage.'].concat(c.minutes.slice(0,2),['Colleagues agreed that, had this meeting been held first, everything would have gone exactly as it did.']);
+    c.actions=c.actions.map(function(a){return[a[0],a[1],'Overdue']});
+  }
+  return c;
+}
+
+function attendees(m,s){
+  var g='Graham P. Scale',h='Helen Cartwright',d='Daniel Mercer',b='Sophie Bennett',p=s.people,out=[[g,'Chair'],[h,'Minutes, already taken']];
+  if(m.n===0||m.n===-1){
+    if(!p.length)out.push(['Your colleagues','To be confirmed']);
+    p.forEach(function(x,i){out.push([x,['Required','Required, for visibility','Optional, attendance noted'][i%3]])});
+    out.push([d,'Declined, invitation re-sent']);
+  }else{
+    out.push([d,m.n===2?'Declined, invitation re-sent':'Optional, expected']);
+    if(m.n!==1)out.push([b,m.n===2?'Engagement':'Required, for balance']);
+    if(m.n===1){p.slice(0,2).forEach(function(x){out.push([x,'To be briefed'])});p.slice(2).forEach(function(x){out.push([x,'Not invited, may ask'])})}
+    if(m.n===2&&p[0])out.push([p[0],'Final ten minutes only']);
+  }
+  return out;
+}
+function present(a){return a.filter(function(x){return !/^(Declined|Not invited)/.test(x[1])}).length}
+// Share the time out by weight; the agenda always adds up to the length of the meeting.
+function timings(items,total){
+  var unit=total<40?1:5,sum=items.reduce(function(t,i){return t+i[1]},0),left=total;
+  var out=items.map(function(i){var v=Math.max(unit,Math.floor(total*i[1]/sum/unit)*unit);left-=v;return v});
+  var big=items.reduce(function(b,i,k){return i[1]>items[b][1]?k:b},0);out[big]+=left;
+  return items.map(function(i,k){return[i[0],out[k]+' min']});
+}
+
+/* Schedule */
+function plan(input,now){
+  var s=Object.assign({},input),main={n:0,start:s.start,mins:s.mins,room:'As per your invitation',name:s.title},prev=main,retros=0;
+  s.byOrder=[main];
+  for(var n=1;n<=s.depth;n++){
+    var slot=SLOTS[n],m={n:n,room:slot.room,name:orderName(n)+': '+s.title,mins:n===1?(s.mins<=30?45:s.mins<=60?75:s.mins+30):[0,0,45,30,60,30,15][n]};
+    m.start=at(shift(prev.start,-slot.gap),slot.at);
+    // Once one no longer fits, everything earlier is also held afterwards.
+    if(retros||m.start<now){retros++;m.retro=true;m.start=at(tuesday(main.start,retros),[10,30])}
+    s.byOrder.push(m);prev=m;
+  }
+  s.meetings=s.byOrder.slice();
+  if(s.email)s.meetings.push({n:-1,start:at(shift(main.start,1),[15,30]),mins:30,room:'Meeting Room 1',name:'Email review: '+s.title});
+  s.meetings.sort(function(a,b){return a.start-b.start});
+  s.meetings.forEach(function(m){var c=content(m,s);m.aim=c.aim;m.minutes=c.minutes;m.actions=c.actions;m.agenda=timings(c.agenda,m.mins);m.people=attendees(m,s);m.end=new Date(m.start.getTime()+m.mins*60000)});
+  s.retros=retros;return s;
+}
+
+/* Page */
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function lines(rows,cls){var u=el('ul','lines '+(cls||''));rows.forEach(function(r){var l=el('li');l.append(el('span','',r[0]),el('span','',r[1]));u.append(l)});return u}
+function label(m){return m.n===0?'The meeting':m.retro?'Retrospective':m.n===-1?'Follow-up':'Confirmed'}
+function card(m,open){
+  var li=el('li',m.n===0?'is-main':''),d=el('details'),s=el('summary'),w=el('span','when'),t=el('span','what');
+  d.open=open;d.dataset.n=m.n;
+  w.append(el('strong','',fmt(m.start,{weekday:'short',day:'numeric',month:'short'})),el('span','',clock(m.start)+' to '+clock(m.end)));
+  t.append(el('span','name',m.name),el('span','where',m.room));
+  s.append(w,t,el('span','pill'+(m.retro?' retro':''),label(m)),el('span','sign'));
+  var body=el('div','detail'),l=el('div'),r=el('div'),mins=el('ol','minutes');
+  l.append(el('h3','','Aim'),el('p','',m.aim),el('h3','','Agenda'),lines(m.agenda,'agenda'),el('h3','','Attendees'),lines(m.people));
+  m.minutes.forEach(function(x){mins.append(el('li','',x))});
+  r.append(el('h3','','Minutes (issued in advance)'),mins,el('h3','','Actions'),lines(m.actions.map(function(a){return[a[0],a[1]+', '+lower(a[2])]})));
+  body.append(l,r);d.append(s,body);li.append(d);return li;
+}
+function render(openOrder){
+  var s=state,extra=s.meetings.filter(function(m){return m.n!==0}),prep=extra.reduce(function(t,m){return t+m.mins},0),people=s.meetings.reduce(function(t,m){return t+m.mins*present(m.people)},0);
+  $('results-title').textContent=s.title;
+  var first=s.meetings[0],text='Your '+span(s.mins)+' meeting on '+longDate(s.start)+' is now supported by '+extra.length+' others. ';
+  text+=s.retros===s.depth?'The meeting is too soon to be prepared for, so all preparation will take place afterwards.':'Preparation begins on '+longDate(first.start)+' at '+clock(first.start)+'.'+(s.retros?' '+(s.retros===1?'One pre-meeting':s.retros+' pre-meetings')+' could not be held in time and will be held retrospectively.':'');
+  if(!working(s.start))text+=' Your meeting falls on a non-working day. This has been noted as commitment.';
+  $('lede').textContent=text;
+  $('stats').replaceChildren();
+  [[s.meetings.length,'meetings in total'],[span(prep),'of supporting meetings'],[span(s.mins),'of actual meeting'],[Math.round(people/6)/10+' hrs','of colleagues’ time, combined']].forEach(function(x){var d=el('div');d.style.display='flex';d.style.flexDirection='column-reverse';d.style.justifyContent='flex-end';d.append(el('dt','',x[1]),el('dd','',x[0]));$('stats').append(d)});
+  $('schedule').replaceChildren.apply($('schedule'),s.meetings.map(function(m){return card(m,m.n===openOrder)}));
+  $('results').hidden=false;
+}
+function say(t){$('status').textContent=t}
+function rebuild(depth){state=plan(Object.assign({},state.input,{depth:depth,input:state.input}),new Date())}
+
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var title=$('title').value.trim().replace(/\s+/g,' ').replace(/[.]+$/,''),d=$('date').value.split('-').map(Number),t=$('time').value.split(':').map(Number),bad=null;
+  if(!title)bad=['title','A meeting needs a title before it can be prepared for.'];
+  else if(d.length!==3||d[0]<2000||d[0]>2100)bad=['date','Please enter a date. A provisional one is acceptable.'];
+  else if(t.length<2)bad=['time','Please enter a start time.'];
+  ['title','date','time'].forEach(function(f){$(f).removeAttribute('aria-invalid')});
+  $('error').hidden=!bad;$('error').textContent=bad?bad[1]:'';
+  if(bad){$(bad[0]).setAttribute('aria-invalid','true');$(bad[0]).focus();return}
+  var input={title:title,start:new Date(d[0],d[1]-1,d[2],t[0],t[1]),mins:+$('length').value,purpose:$('purpose').value,email:$('email').checked,depth:+$('depth').value,
+    people:$('people').value.split(/[,;\n]/).map(function(x){return x.trim()}).filter(Boolean).slice(0,8)};
+  state={input:input};rebuild(input.depth);render(1);
+  $('more').disabled=false;say(input.email?'Your comment about the email has been noted. A meeting has been arranged to discuss it.':'');
+  $('results-title').focus({preventScroll:true});$('results').scrollIntoView();
+});
+$('more').addEventListener('click',function(){
+  if(state.depth>=MAX){say('Helen Cartwright has asked that any further pre-meetings are first discussed at a meeting.');return}
+  var n=state.depth+1;rebuild(n);render(n);
+  var m=state.byOrder[n],box=document.querySelector('details[data-n="'+n+'"]');
+  say(m.retro?'There is no longer time to hold this before the meeting. It will be held retrospectively on '+longDate(m.start)+'.':orderName(n)+' added on '+longDate(m.start)+' at '+clock(m.start)+'.');
+  box.scrollIntoView({block:'center'});box.querySelector('summary').focus({preventScroll:true});
+});
+function asText(){
+  return state.meetings.map(function(m){return[m.name.toUpperCase(),longDate(m.start)+', '+clock(m.start)+' to '+clock(m.end)+', '+m.room,'','Aim: '+m.aim,'Present: '+list(m.people.filter(function(p){return present([p])}).map(function(p){return p[0]})),'','Minutes (issued in advance)'].concat(m.minutes.map(function(x,i){return(i+1)+'. '+x}),['','Actions'],m.actions.map(function(a){return'- '+a[0]+' ('+a[1]+', '+lower(a[2])+')'})).join('\n')}).join('\n\n\n')+'\n\n\nPrepared with Preliminary by Bramwell & Bell, a fictional company.';
+}
+$('copy').addEventListener('click',function(){
+  var ok=function(){say('The minutes of all '+state.meetings.length+' meetings have been copied. They may now be approved.')},no=function(){say('The minutes could not be copied. Printing them remains an option.')};
+  if(navigator.clipboard)navigator.clipboard.writeText(asText()).then(ok,no);else no();
+});
+/* Calendar file: local times, no invitees, lines folded at 75 bytes as RFC 5545 requires. */
+function calendar(){
+  var esc=function(t){return t.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1')};
+  var stamp=function(d){return key(d).replace(/-/g,'')+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'};
+  var enc=new TextEncoder(),fold=function(l){var out='',size=0;Array.from(l).forEach(function(c){var b=enc.encode(c).length;if(size+b>74){out+='\r\n ';size=1}out+=c;size+=b});return out};
+  var made=new Date().toISOString().replace(/[-:]|\.\d+/g,''),rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bramwell and Bell//Preliminary//EN','CALSCALE:GREGORIAN'];
+  state.meetings.forEach(function(m){
+    var note='Aim: '+m.aim+'\n\nAgenda\n'+m.agenda.map(function(a){return'- '+a[0]+' ('+a[1]+')'}).join('\n')+'\n\nMinutes (issued in advance)\n'+m.minutes.map(function(x,i){return(i+1)+'. '+x}).join('\n')+'\n\nPrepared with Preliminary by Bramwell & Bell, a fictional company.';
+    rows.push('BEGIN:VEVENT','UID:'+made+'-'+(m.n+1)+'-'+Math.random().toString(36).slice(2)+'@bramwellbell.company','DTSTAMP:'+made,'DTSTART:'+stamp(m.start),'DTEND:'+stamp(m.end),'SUMMARY:'+esc(m.name),'LOCATION:'+esc(m.room),'DESCRIPTION:'+esc(note),'END:VEVENT');
+  });
+  return rows.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n';
+}
+$('ics').addEventListener('click',function(){
+  var a=el('a'),u=URL.createObjectURL(new Blob([calendar()],{type:'text/calendar;charset=utf-8'}));
+  a.href=u;a.download='preliminary-schedule.ics';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  say('The calendar file contains '+state.meetings.length+' meetings. Please protect the time.');
+});
+$('print').addEventListener('click',function(){window.print()});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('.schedule details').forEach(function(d){d.open=true})});
+$('date').value=key(shift(new Date(),5));
+})();
+</script>
+</body>
+</html>
