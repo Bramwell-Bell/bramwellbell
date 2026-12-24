@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Line of Sight by Bramwell &amp; Bell. The management dashboard that shows who is working by measuring who can be seen. A satirical demonstration.">
+<title>Line of Sight | Bramwell &amp; Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5d6761;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4;--work:#a5aea5;--lost:#6a776f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid #738800;outline-offset:4px}
+.dark :focus-visible{outline-color:var(--lime)}
+.btn{display:inline-block;background:none;padding:14px 22px;border:1px solid var(--ink);font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.btn:hover{background:var(--lime);color:var(--ink)}.btn.primary{background:var(--ink);color:#fff}.btn.primary:hover{background:var(--lime);color:var(--ink)}
+.head{background:var(--lime);padding:70px 0 60px;border-bottom:1px solid var(--ink)}.head h1{font-size:clamp(54px,9vw,128px);line-height:.92;letter-spacing:-.075em;margin:22px 0 24px}.head p{font-size:21px;max-width:640px;margin:0}.head .small{font-size:14px;margin-top:26px;max-width:560px}
+.board{padding:50px 0 70px}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.bar .eyebrow{flex:none}
+.styles{display:flex;flex-wrap:wrap}.styles button{background:var(--card);border:1px solid var(--ink);margin-right:-1px;padding:11px 17px;font-size:14px;font-weight:bold}.styles button:hover{background:#e6e8df}.styles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.textbtn{background:none;border:0;border-bottom:1px solid;padding:3px 0;font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:stretch}
+.card{border:1px solid var(--ink);background:var(--card);padding:26px;min-width:0}
+.card h2,.dark h2{font-size:24px;letter-spacing:-.045em;line-height:1.1;margin:0 0 6px}.sub{font-size:14px;color:var(--muted);margin:0}
+.ctl{border-top:1px solid var(--line);padding:13px 0 9px}.ctl:first-of-type{margin-top:18px}.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:bold;font-size:15px}.ctl output{font-variant-numeric:tabular-nums}.ctl small{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p,0%) 100% no-repeat,#c3c9bf}
+input[type=range]::-moz-range-track{height:4px;background:#c3c9bf}input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:24px;margin-top:-10px;background:var(--lime);border:2px solid var(--ink);border-radius:0}
+input[type=range]::-moz-range-thumb{width:12px;height:20px;background:var(--lime);border:2px solid var(--ink);border-radius:0}
+.ctl.check label{align-items:center;cursor:pointer;min-height:34px}.ctl input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.results{display:grid;gap:16px;grid-template-rows:auto auto 1fr;min-width:0}
+.dark{background:var(--ink);color:#f1efe8;padding:28px;min-width:0}.dark .sub{color:#b9c2b7}
+.lead{display:grid;grid-template-columns:auto 1fr;gap:10px 38px;align-items:end}
+.hero-n{font-size:clamp(84px,11vw,148px);font-weight:900;letter-spacing:-.085em;line-height:.9;margin-top:14px;padding-right:.06em}.hero-n span{font-size:.4em;letter-spacing:-.04em;margin-left:.28em}
+.verdict{font-size:22px;font-weight:bold;letter-spacing:-.03em;line-height:1.25;margin:0;min-height:3.75em;display:flex;align-items:end}
+.meter{position:relative;height:16px;background:#3a443f;margin:26px 0 34px}.meter i{display:block;height:100%;background:var(--lime);transition:width .25s}.meter b{position:absolute;top:-7px;bottom:-7px;border-left:2px dashed #f1efe8;transition:left .25s}.meter b span{position:absolute;top:32px;right:0;white-space:nowrap;font-size:13px;font-weight:bold}
+.targetrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #515b54;padding-top:18px}.targetrow p{margin:0;font-size:14px;color:#d3d9d0;flex:1 1 280px}.dark .btn{border-color:var(--lime);background:var(--lime);color:var(--ink)}.dark .btn:hover{background:#fff}.dark .btn:disabled{background:none;color:#a9b3a8;border-color:#515b54;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{border:1px solid var(--ink);background:var(--card);padding:18px 20px}.tile h3{font-size:14px;margin:0}.tile strong{display:block;font-size:38px;letter-spacing:-.055em;line-height:1.15}.tile p{font-size:13px;line-height:1.4;color:var(--muted);margin:3px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;padding:0;margin:20px 0 0;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px}.legend b{font-variant-numeric:tabular-nums}
+.day{position:relative;margin:24px 0 0;padding-bottom:26px}.day .track{display:flex;gap:2px;height:24px;background:none;position:relative}.day .track i{display:block;height:100%;transition:width .25s}.day .axis{position:relative;height:0;border-top:1px solid #56625b;margin-top:8px}.day .axis span{position:absolute;top:5px;transform:translateX(-50%);font-size:12px;color:#b9c2b7;font-variant-numeric:tabular-nums}.day .axis span:first-child{transform:none}.day .axis span:last-child{transform:translateX(-100%)}.day .five{position:absolute;top:-9px;height:41px;border-left:2px dashed #f1efe8}
+.daynote{font-size:14px;color:#d3d9d0;margin:12px 0 0;min-height:3.1em}
+.wide{margin-top:16px}
+.wk{display:flex;justify-content:space-between;align-items:start;gap:20px;flex-wrap:wrap}
+.plot{position:relative;margin-top:10px}.plot svg{display:block;width:100%;height:290px;overflow:visible;touch-action:pan-y}.plot text{font:12px Arial,Helvetica,sans-serif;fill:#b9c2b7}.plot text.end{font-weight:bold;font-size:13px;fill:#f1efe8}
+.tip{position:absolute;top:0;pointer-events:none;background:#f1efe8;color:var(--ink);padding:9px 12px;font-size:13px;line-height:1.5;white-space:nowrap}.tip b{font-size:15px}.tip i{display:inline-block;width:14px;height:3px;margin-right:7px;vertical-align:4px}
+details.t summary{font-size:14px;cursor:pointer;margin-top:14px;font-weight:bold}details.t table{border-collapse:collapse;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}details.t th,details.t td{padding:5px 24px 5px 0;text-align:left;border-bottom:1px solid #3a443f}
+.people{width:100%;border-collapse:collapse;margin-top:18px}.people th{font-size:12px;text-align:left;padding:8px 14px 8px 0;color:var(--muted)}.people td{border-top:1px solid var(--line);padding:14px 14px 14px 0;vertical-align:middle}.people td:last-child{padding-right:0;text-align:right}.people strong{font-size:17px;letter-spacing:-.02em}.people small{display:block;font-size:13px;color:var(--muted);line-height:1.4;max-width:400px}
+.vis{display:flex;align-items:center;gap:10px;font-weight:bold;font-variant-numeric:tabular-nums}.vis .m{width:110px;height:8px;background:#dcdfd6}.vis .m i{display:block;height:100%;background:var(--ink);transition:width .25s}.vis span{width:3em}
+.num{font-variant-numeric:tabular-nums}
+.stand{display:inline-block;border:1px solid var(--ink);padding:4px 8px;font-size:12px;font-weight:bold;white-space:nowrap}.stand[data-s="3"]{background:var(--lime)}.stand[data-s="0"]{background:var(--ink);color:#fff}
+.chk{background:none;border:1px solid var(--ink);padding:10px 13px;font-size:13px;font-weight:bold;white-space:nowrap;min-width:122px}.chk:hover{background:var(--lime)}.chk:disabled{background:none;color:var(--muted);border-color:var(--line);cursor:default}
+.report{background:var(--lime);display:grid;grid-template-columns:1fr 1.5fr;gap:24px 50px}.report .txt p{margin:0 0 1em;font-size:18px}.report .txt p:last-child{margin:0}.report h2{font-size:clamp(32px,4vw,50px);letter-spacing:-.065em;line-height:1;margin:14px 0 24px}
+.strip{display:none}
+.method{background:#dce0d6;padding:80px 0}.method h2{font-size:clamp(40px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:15px 0 40px}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px}.method h3{font-size:22px;letter-spacing:-.035em;margin:0 0 6px;line-height:1.2}.method p{margin:0 0 26px;max-width:520px}.quote{border-left:4px solid var(--ink);padding-left:26px;margin:20px 0 44px;font-size:26px;font-weight:bold;letter-spacing:-.03em;line-height:1.3;max-width:800px}.quote small{display:block;font-size:12px;font-weight:normal;letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px}.footer-bottom{display:flex;justify-content:space-between;gap:15px 40px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}.footer-bottom span{max-width:640px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.results{order:-1}
+.strip{display:flex;position:sticky;bottom:0;z-index:4;background:var(--lime);border:1px solid var(--ink);padding:10px 16px;justify-content:space-between;gap:12px;font-size:14px;margin-top:16px}.strip b{font-variant-numeric:tabular-nums}}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.head{padding:50px 0 45px}.head p{font-size:18px}.head .small{font-size:14px}.board{padding:34px 0 50px}.report,.method-grid{grid-template-columns:minmax(0,1fr)}.method{padding:60px 0}
+.people thead{display:none}.people tr{display:grid;grid-template-columns:1fr auto;gap:10px 14px;border-top:1px solid var(--line);padding:18px 0}.people td{border:0;padding:0;align-self:center}.people td:first-child{grid-column:1/-1}.people td:nth-child(3){text-align:right}.people td:nth-child(3):before{content:"Work: ";font-weight:bold}.vis .m{width:90px}}
+@media(max-width:560px){.lead{grid-template-columns:1fr}.verdict{min-height:3.75em;font-size:20px}.tiles{grid-template-columns:1fr;gap:10px}.dark,.card{padding:20px}.styles{display:grid;grid-template-columns:1fr 1fr;width:100%}.styles button{margin:0 -1px -1px 0}.day .axis span:nth-child(even){display:none}}
+@media(max-width:430px){.wrap{padding:0 18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&amp;</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="../../#insights">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="head"><div class="wrap">
+<div class="eyebrow">Workplace productivity software</div>
+<h1>Line of Sight.</h1>
+<p>The management dashboard that shows you who is working, by measuring who can be seen.</p>
+<p class="small">This is a working demonstration using an invented department. It does not observe, record or send anything about you. We appreciate this may be disappointing.</p>
+</div></div>
+
+<div class="board" id="dashboard"><div class="wrap">
+<div class="bar"><span class="eyebrow" id="style-l">Management style</span><div class="styles" id="styles" role="group" aria-labelledby="style-l"></div><button class="textbtn" id="reset" type="button">Start again</button></div>
+
+<div class="grid">
+<section class="card" aria-labelledby="c-h"><h2 id="c-h">Oversight settings</h2><p class="sub">Per colleague, per day.</p><div id="controls"></div></section>
+<div class="results">
+<section class="dark" aria-labelledby="v-h">
+<div class="lead"><div><h2 id="v-h">Department visibility</h2><div class="hero-n"><b id="vis">0</b><span>%</span></div></div><p class="verdict" id="verdict"></p></div>
+<div class="meter" aria-hidden="true"><i id="fill"></i><b id="tick"><span id="tickl"></span></b></div>
+<div class="targetrow"><p id="targetnote"></p><button class="btn" id="raise" type="button">Raise the target</button></div>
+</section>
+<div class="tiles">
+<section class="tile"><h3>Work completed</h3><strong id="work"></strong><p>Of work due. Included for completeness.</p></section>
+<section class="tile"><h3>Work in the pipeline</h3><strong id="pipe"></strong><p id="pipen"></p></section>
+<section class="tile"><h3>Average finish time</h3><strong id="fin"></strong><p id="finn"></p></section>
+</div>
+<section class="dark" aria-labelledby="d-h"><h2 id="d-h">The average day</h2><p class="sub">How a typical colleague's time is spent, from 9am.</p>
+<ul class="legend" id="dayleg"></ul>
+<div class="day"><div class="track" id="track" aria-hidden="true"></div><div class="axis" id="axis" aria-hidden="true"></div></div>
+<p class="daynote" id="daynote"></p></section>
+</div>
+</div>
+
+<section class="dark wide" aria-labelledby="w-h"><div class="wk"><div><h2 id="w-h">Progress by week</h2><p class="sub">Visibility and work completed, as a percentage. Earlier weeks are marked against the current target.</p></div><button class="btn" id="close" type="button">Close the week</button></div>
+<div class="plot" id="plot"></div>
+<details class="t"><summary>View as a table</summary><table><thead><tr><th scope="col">Week</th><th scope="col">Visibility</th><th scope="col">Work completed</th></tr></thead><tbody id="wkt"></tbody></table></details></section>
+
+<section class="card wide" aria-labelledby="p-h"><h2 id="p-h">Colleagues</h2><p class="sub">Most visible first. If you are concerned about someone, check in. It takes them ten minutes, and fifteen to get back to what they were doing.</p>
+<table class="people" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Colleague</th><th role="columnheader" scope="col">Visibility</th><th role="columnheader" scope="col">Share of the work</th><th role="columnheader" scope="col">Standing</th><th role="columnheader" scope="col"><span class="sr">Action</span></th></tr></thead><tbody role="rowgroup" id="people"></tbody></table></section>
+
+<section class="card wide report" aria-labelledby="r-h"><div><div class="eyebrow" id="r-w"></div><h2 id="r-h">Summary for the board.</h2><button class="btn primary" id="copy" type="button">Copy the summary</button></div><div class="txt" id="report"></div></section>
+<div class="strip" aria-hidden="true"><span>Visibility <b id="s1"></b></span><span>Target <b id="s2"></b></span><span>Work <b id="s3"></b></span></div>
+<div class="sr" role="status" id="live"></div>
+</div></div>
+
+<section class="method" aria-labelledby="m-h"><div class="wrap"><div class="eyebrow">Methodology</div><h2 id="m-h">Rigorous.<br>Where it can be seen.</h2>
+<div class="quote">“I have been asked to confirm that the formula is correct. The formula is correct.”<small>Daniel Mercer · Chief Technology Officer</small></div>
+<div class="method-grid">
+<div><h3>What counts as visible</h3><p>Any minute in which a colleague is being looked at, is writing to say what they are doing, or is in a meeting about it. We divide visible minutes by the contracted day, which is eight hours.</p></div>
+<div><h3>How visibility exceeds 100%</h3><p>In two ways. Colleagues can remain visible after five o'clock. And a minute seen by more than one manager is worth 10% more for each additional manager. We did consider whether this was double counting. Two managers did.</p></div>
+<div><h3>What cameras contribute</h3><p>With cameras on, half of a colleague's working time becomes visible. We can see the colleague, though not the work. They also lose 15% of that time to adjusting the lamp.</p></div>
+<div><h3>How work is measured</h3><p>Work is whatever happens in the time left over. Anything not completed moves into the pipeline, which has grown every week since records began.</p></div>
+<div><h3>Whether the target is achievable</h3><p>Yes. Without checking in on anyone individually, a department can reach 110% visibility and still complete 19% of its work. We regard this as headroom.</p></div>
+<div><h3>Availability</h3><p>Line of Sight is not available for purchase. The department shown is fictional, the figures are invented, and your settings are forgotten when you leave the page. Graham has asked whether that last part can be changed.</p></div>
+</div><a class="btn" href="../../#products">← Back to our software</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell &amp; Bell. All strategic rights reserved.</span><span>Bramwell &amp; Bell is a fictional company and this page is a work of satire. Line of Sight, its colleagues and its data are invented. Nothing about visitors is collected by this demonstration.</span></div></div></footer>
+
+<script>
+(function(){
+'use strict';
+var DAY=480,AXIS=840,BASE=110;
+var CONTROLS=[
+ {k:'updates',l:'Status updates',max:12,d:'Nine minutes each to write. Reading them is optional.'},
+ {k:'standups',l:'Stand-ups',max:6,d:'Twenty-five minutes each. Chairs are provided.'},
+ {k:'walks',l:'Managerial walk-bys',max:8,d:'Six minutes of looking busy, then ten of getting back to it.'},
+ {k:'reviews',l:'Reviews of this dashboard',max:4,d:'Forty-five minutes each. Attendance is highly visible.'},
+ {k:'managers',l:'Managers copied in',min:1,max:4,d:'Each extra manager adds ten minutes of replying to all.'},
+ {k:'cameras',l:'Cameras on',check:true,d:'For connection.'}
+];
+var STYLES=[
+ {n:'Trusting',s:[0,0,0,0,1,0]},{n:'Attentive',s:[2,1,1,0,1,0]},{n:'Involved',s:[4,2,3,1,2,0]},{n:'Fully managed',s:[10,5,4,2,4,1]}
+];
+// seen: minutes a day each colleague is visible without encouragement. pace: work done per undisturbed minute.
+var PEOPLE=[
+ {n:'Colin Fairweather',r:'Senior Stakeholder Lead',seen:190,pace:.2,t:'Has attended every meeting this week, including one that was cancelled.'},
+ {n:'Priya Raman',r:'Project Manager',seen:130,pace:.6,t:'Maintains the plan. The plan is very visible.'},
+ {n:'Janine Holt',r:'Office Coordinator',seen:90,pace:1,t:'Walks briskly with a folder. We have checked, and it is the right folder.'},
+ {n:'Dev Malhotra',r:'Graduate Trainee',seen:60,pace:.7,t:'Replies to every message within a minute. Accuracy is being looked at separately.'},
+ {n:'Keith Barraclough',r:'Operations',seen:40,pace:.9,t:'Sighs audibly while working. This counts.'},
+ {n:'Maureen Tuck',r:'Accounts',seen:15,pace:1.6,t:'Finishes everything by five and goes home. This has been raised.'},
+ {n:'Owen Pritchard',r:'Developer',seen:5,pace:1.8,t:'Wears headphones. Daniel has asked that we leave Owen alone.'},
+ {n:'Fiona Lacey',r:'Analyst',seen:0,pace:2.4,t:'Nobody is sure what Fiona does. When she was on leave, everything stopped.'}
+];
+var STAND=['Not seen','Partly visible','Visible','Exemplary'];
+var $=function(id){return document.getElementById(id)};
+function settings(a){var o={};CONTROLS.forEach(function(c,i){o[c.k]=a[i]});return o}
+
+// The whole model. Every figure on the page comes from here.
+function person(p,s,checks){
+ var seen=p.seen+s.updates*9+s.standups*25+s.walks*6+s.reviews*45+checks*10;
+ var lost=s.walks*10+(s.managers-1)*10+checks*15;
+ var left=Math.max(0,DAY-seen-lost),lamp=s.cameras?left*.15:0,work=left-lamp;
+ var visible=(seen+(s.cameras?work*.5:0))*(1+(s.managers-1)*.1);
+ return {seen:seen,lost:lost+lamp,work:work,out:work*p.pace,vis:visible/DAY*100,end:Math.max(DAY,seen+lost)};
+}
+function department(s,checks){
+ var d={vis:0,seen:0,lost:0,work:0,out:0,end:0,p:[]},due=0;
+ PEOPLE.forEach(function(p,i){var r=person(p,s,checks[i]||0);d.p.push(r);due+=p.pace*DAY;
+  ['vis','seen','lost','work','end'].forEach(function(k){d[k]+=r[k]/PEOPLE.length});d.out+=r.out});
+ d.done=d.out/due*100;return d;
+}
+
+var S,checks,target,history,pipeline,week,order;
+function init(){
+ S=settings(STYLES[2].s);checks=PEOPLE.map(function(){return 0});target=BASE;pipeline=0;
+ history=[[0,0,0,0,1,0],[1,0,0,0,1,0],[1,1,0,0,1,0],[2,1,1,0,1,0],[3,1,2,0,2,0],[3,2,2,1,2,0]].map(function(a,i){
+  var d=department(settings(a),[]);pipeline+=1-d.done/100;return {w:i+1,vis:d.vis,done:d.done}});
+ week=history.length+1;
+}
+function pct(n){return Math.floor(n+1e-9)+'%'}
+function tgt(){return (Math.round(target*10)/10)+'%'}
+function dur(m){m=Math.round(m);var h=Math.floor(m/60),x=m%60;return h?(h+'h'+(x?' '+x+'m':'')):x+'m'}
+function clock(m){m=Math.round(m)+540;return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function met(d){return d.vis>=target-1e-9}
+
+/* Build once */
+CONTROLS.forEach(function(c){
+ var w=el('div','ctl'+(c.check?' check':'')),l=el('label'),i=el('input'),o=el('output'),h=el('small',null,c.d);
+ i.id='i-'+c.k;l.htmlFor=i.id;h.id='h-'+c.k;i.setAttribute('aria-describedby',h.id);l.append(el('span',null,c.l));
+ if(c.check){i.type='checkbox';l.append(i);w.append(l,h)}
+ else{i.type='range';i.min=c.min||0;i.max=c.max;i.step=1;o.htmlFor=i.id;l.append(o);w.append(l,i,h)}
+ i.addEventListener('input',function(){S[c.k]=c.check?+i.checked:+i.value;sort();render()});
+ c.i=i;c.o=o;$('controls').append(w);
+});
+STYLES.forEach(function(st){var b=el('button',null,st.n);b.type='button';b.addEventListener('click',function(){S=settings(st.s);sort();render(st.n+' management style applied.')});st.b=b;$('styles').append(b)});
+var rows=PEOPLE.map(function(p,i){
+ var tr=el('tr'),r={tr:tr};tr.setAttribute('role','row');
+ function td(){var t=el('td');t.setAttribute('role','cell');tr.append(t);return t}
+ td().append(el('strong',null,p.n),el('small',null,p.r+'. '+p.t));
+ var v=el('div','vis'),m=el('div','m');r.f=el('i');r.v=el('span');m.append(r.f);v.append(r.v,m);td().append(v);
+ r.w=td();r.w.className='num';r.s=el('span','stand');td().append(r.s);
+ r.b=el('button','chk');r.b.type='button';td().append(r.b);
+ r.b.addEventListener('click',function(){if(checks[i]>=6)return;checks[i]++;render('Checked in with '+p.n+'.')});
+ return r;
+});
+function sort(){var d=department(S,checks);order=PEOPLE.map(function(_,i){return i}).sort(function(a,b){return d.p[b].vis-d.p[a].vis||a-b});order.forEach(function(i){$('people').append(rows[i].tr)})}
+for(var h=0;h<=14;h+=2){var a=el('span',null,(h+9)+':00');a.style.left=h/14*100+'%';$('axis').append(a)}
+
+function verdict(d){
+ if(met(d))return target>BASE?'The revised target has been met. This is becoming a habit.':'Target met. Everybody can be seen, and everybody knows it.';
+ var r=d.vis/target;
+ if(r<.2)return 'We have no evidence that anyone is here.';
+ if(r<.45)return 'Work may be taking place. We cannot confirm this.';
+ if(r<.75)return 'Encouraging. Some colleagues are still getting on with things unseen.';
+ return 'Close to target. A further meeting would help.';
+}
+function dayNote(d){
+ if(d.end-DAY>=1&&d.work>=1)return 'What remains of the work now finishes after five. Colleagues have described this as "what it is".';
+ if(d.end-DAY>=1)return 'The day is now entirely visible, and continues into the evening. No work was interrupted, as none was under way.';
+ if(d.work<60)return 'There is less than an hour left for work. Colleagues are encouraged to use it visibly.';
+ if(d.work<240)return 'Less than half of the day is work. The rest is demonstrably busy.';
+ return dur(d.work)+' of the day is spent working where nobody can see it. This is the opportunity.';
+}
+function reportText(d){
+ var top=order[0],low=0;d.p.forEach(function(r,i){if(r.out>d.p[low].out)low=i});
+ var a=[];
+ a.push('Department visibility for week '+week+' is '+pct(d.vis)+' against a target of '+tgt()+'. '+(met(d)?'The target has been met, which suggests it was too low.':'The shortfall is being treated as a matter of attitude.'));
+ a.push(d.out<1?'No work was completed. We have checked, and this does not affect the visibility figure.':(PEOPLE[top].n+' is our most visible colleague and is recommended for recognition. '+PEOPLE[low].n+' completed '+pct(d.p[low].out/d.out*100)+' of the department\'s work'+(d.p[low].vis<target?' but was visible only '+pct(d.p[low].vis)+' of the time. A conversation has been scheduled.':'. This has been noted.')));
+ a.push('There are '+pipeline.toFixed(1)+' weeks of work in the pipeline. Demand for our department has never been stronger.');
+ return a;
+}
+
+/* Chart */
+var NS='http://www.w3.org/2000/svg',tip=el('div','tip'),hover=null,geo;tip.hidden=true;
+function sv(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
+var svg=sv('svg',{tabindex:0,role:'img'});$('plot').append(svg,tip);
+function chart(d){
+ var pts=history.slice(-11).concat({w:week,vis:d.vis,done:d.done,now:1});
+ var W=$('plot').clientWidth||900,H=290,L=44,R=W<560?76:120,T=24,B=30;
+ var top=Math.max(150,Math.ceil(Math.max.apply(null,[target+5].concat(pts.map(function(p){return p.vis})))/50)*50);
+ var x=function(i){return L+(W-L-R)*i/(pts.length-1)},y=function(v){return H-B-(H-T-B)*v/top};
+ geo={pts:pts,x:x,y:y,W:W};svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.textContent='';
+ svg.setAttribute('aria-label','Line chart. This week visibility is '+pct(d.vis)+' and work completed is '+pct(d.done)+', against a visibility target of '+tgt()+'. Use the left and right arrow keys to read each week.');
+ for(var v=0;v<=top;v+=50){svg.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'#3a443f'}),sv('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v+'%'))}
+ var ty=y(target);svg.append(sv('line',{x1:L,x2:W-R,y1:ty,y2:ty,stroke:'#f1efe8','stroke-width':1.5,'stroke-dasharray':'6 4'}),sv('text',{x:L+4,y:ty-7,'class':'end'},'Target '+tgt()));
+ var skip=W<560&&pts.length>7?2:1;
+ pts.forEach(function(p,i){if((pts.length-1-i)%skip===0)svg.append(sv('text',{x:x(i),y:H-8,'text-anchor':'middle'},p.now?(W<560?'Now':'This week'):(W<560?'':'Wk ')+p.w))});
+ geo.cross=sv('line',{y1:T,y2:H-B,stroke:'#b9c2b7',visibility:'hidden'});svg.append(geo.cross);
+ [['done','#a5aea5'],['vis','#d8ff36']].forEach(function(s){
+  svg.append(sv('path',{d:pts.map(function(p,i){return (i?'L':'M')+x(i)+' '+y(p[s[0]])}).join(''),fill:'none',stroke:s[1],'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  var e=pts[pts.length-1];svg.append(sv('circle',{cx:x(pts.length-1),cy:y(e[s[0]]),r:5,fill:s[1],stroke:'#1b211f','stroke-width':2}));
+ });
+ var yv=y(d.vis),yd=y(d.done);if(Math.abs(yv-yd)<18){var mid=(yv+yd)/2,sg=yv<=yd?-1:1;yv=mid+sg*9;yd=mid-sg*9}
+ svg.append(sv('text',{x:W-R+11,y:yv+4,'class':'end'},'Visibility'),sv('text',{x:W-R+11,y:yd+4,'class':'end'},'Work'));
+ $('wkt').textContent='';history.concat({w:week,vis:d.vis,done:d.done,now:1}).forEach(function(p){var tr=el('tr');tr.append(el('td',null,p.now?p.w+' (this week)':p.w),el('td',null,pct(p.vis)),el('td',null,pct(p.done)));$('wkt').append(tr)});
+ if(hover!=null)point(Math.min(hover,pts.length-1));
+}
+function point(i){
+ hover=i;tip.hidden=i==null;geo.cross.setAttribute('visibility',i==null?'hidden':'visible');if(i==null)return;
+ var p=geo.pts[i],X=geo.x(i);geo.cross.setAttribute('x1',X);geo.cross.setAttribute('x2',X);
+ tip.textContent='';tip.append(el('div',null,'Week '+p.w));
+ [['#738800',pct(p.vis),' visibility'],['#7f8a80',pct(p.done),' work completed'],['',tgt(),' target']].forEach(function(r){var q=el('div'),k=el('i');k.style.background=r[0]||'#1b211f';q.append(k,el('b',null,r[1]),r[2]);tip.append(q)});
+ var w=tip.offsetWidth;tip.style.left=(X+14+w>geo.W?Math.max(0,X-14-w):X+14)+'px';
+}
+svg.addEventListener('pointermove',function(e){var X=e.clientX-svg.getBoundingClientRect().left,b=0;geo.pts.forEach(function(_,i){if(Math.abs(geo.x(i)-X)<Math.abs(geo.x(b)-X))b=i});point(b)});
+svg.addEventListener('pointerleave',function(){point(null)});svg.addEventListener('blur',function(){point(null)});
+svg.addEventListener('focus',function(){if(svg.matches(':focus-visible'))point(geo.pts.length-1)});
+svg.addEventListener('keydown',function(e){var n=geo.pts.length-1,i=hover==null?n:hover;if(e.key==='ArrowLeft')i=Math.max(0,i-1);else if(e.key==='ArrowRight')i=Math.min(n,i+1);else return;e.preventDefault();point(i);var p=geo.pts[i];$('live').textContent='Week '+p.w+': visibility '+pct(p.vis)+', work completed '+pct(p.done)});
+
+function render(msg){
+ var d=department(S,checks);
+ CONTROLS.forEach(function(c){if(c.check)c.i.checked=!!S[c.k];else{c.i.value=S[c.k];c.o.textContent=S[c.k];var lo=c.min||0;c.i.style.setProperty('--p',(S[c.k]-lo)/(c.max-lo)*100+'%')}});
+ STYLES.forEach(function(st){st.b.setAttribute('aria-pressed',CONTROLS.every(function(c,i){return S[c.k]===st.s[i]}))});
+ var scale=Math.max(180,target*1.05);
+ $('vis').textContent=Math.floor(d.vis+1e-9);$('fill').style.width=d.vis/scale*100+'%';$('tick').style.left=target/scale*100+'%';$('tickl').textContent='Target '+tgt();
+ $('verdict').textContent=verdict(d);$('raise').disabled=!met(d);
+ $('targetnote').textContent=met(d)?'A target that has been met is no longer a target. We recommend 110% of the current one.':target>166.5?'No department has ever met this target. That is what makes it a target.':target>BASE?'The target is now '+tgt()+'. Graham considers this achievable.':'Our standard target is 110%. It can be raised once it has been met.';
+ $('work').textContent=pct(d.done);$('pipe').textContent=pipeline.toFixed(1)+' weeks';
+ $('pipen').textContent='Growing by '+(1-d.done/100).toFixed(1)+' a week. A healthy sign.';
+ $('fin').textContent=clock(d.end);$('finn').textContent=d.end-DAY>=1?dur(d.end-DAY)+' of voluntary commitment.':'As contracted. There is room here.';
+ var parts=[['Being seen',d.seen,'var(--lime)'],['Getting back to it',d.lost,'var(--lost)'],['Working',d.work,'var(--work)']];
+ $('dayleg').textContent='';$('track').textContent='';
+ parts.forEach(function(p){var li=el('li'),k=el('i');k.style.background=p[2];li.append(k,p[0]+' ',el('b',null,dur(p[1])));$('dayleg').append(li);
+  if(p[1]>=.5){var s=el('i');s.style.cssText='background:'+p[2]+';width:'+p[1]/AXIS*100+'%';s.title=p[0]+': '+dur(p[1]);$('track').append(s)}});
+ var f=el('span','five');f.style.left=DAY/AXIS*100+'%';$('track').append(f);
+ $('daynote').textContent=dayNote(d);
+ d.p.forEach(function(r,i){var w=rows[i],q=r.vis/target,s=q>=1-1e-9?3:q>=.6?2:q>=.3?1:0;
+  w.v.textContent=pct(r.vis);w.f.style.width=Math.min(100,q*100)+'%';w.w.textContent=d.out<1?'None':pct(r.out/d.out*100);
+  w.s.textContent=STAND[s];w.s.dataset.s=s;w.b.disabled=checks[i]>=6;w.b.textContent=checks[i]>=6?'Fully checked':checks[i]?'Check in ('+checks[i]+')':'Check in';w.b.setAttribute('aria-label','Check in with '+PEOPLE[i].n+(checks[i]?', '+checks[i]+' so far':''))});
+ $('r-w').textContent='Week '+week;$('report').textContent='';reportText(d).forEach(function(t){$('report').append(el('p',null,t))});
+ $('s1').textContent=pct(d.vis);$('s2').textContent=tgt();$('s3').textContent=pct(d.done);
+ chart(d);
+ if(msg)$('live').textContent=msg+' Visibility '+pct(d.vis)+', work completed '+pct(d.done)+'.';
+}
+$('raise').addEventListener('click',function(){if(!met(department(S,checks)))return;target*=1.1;render('Target raised to '+tgt()+'.')});
+$('close').addEventListener('click',function(){var d=department(S,checks);history.push({w:week,vis:d.vis,done:d.done});pipeline+=1-d.done/100;week++;sort();render('Week '+(week-1)+' closed.')});
+$('reset').addEventListener('click',function(){init();sort();render('Dashboard reset.')});
+var ct;$('copy').addEventListener('click',function(){
+ var b=this,t='Bramwell & Bell Line of Sight. Summary for the board.\n\n'+reportText(department(S,checks)).join('\n\n');
+ function say(x){b.textContent=x;$('live').textContent=x;clearTimeout(ct);ct=setTimeout(function(){b.textContent='Copy the summary'},2500)}
+ if(!navigator.clipboard){say('Copying is unavailable');return}
+ navigator.clipboard.writeText(t).then(function(){say('Copied')},function(){say('Copying is unavailable')});
+});
+addEventListener('resize',function(){chart(department(S,checks))});
+init();sort();render();
+})();
+</script>
+</body>
+</html>
