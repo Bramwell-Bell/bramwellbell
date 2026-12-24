@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Kind Regards takes what you meant and revises it until it can be sent. Correspondence software by Bramwell &amp; Bell.">
+<meta property="og:title" content="Kind Regards | Bramwell &amp; Bell">
+<meta property="og:description" content="Say what you mean. We will take it from there. Correspondence software for the modern workplace.">
+<meta property="og:type" content="website">
+<title>Kind Regards: correspondence software | Bramwell &amp; Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5d6761;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #738800;outline-offset:3px}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);background:none;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.btn.primary{background:var(--ink);color:#fff}.btn:hover{background:var(--lime);color:var(--ink)}.btn:disabled{background:none;color:var(--ink);cursor:default;border-style:dashed}
+.hero{padding-top:70px;padding-bottom:55px;display:grid;grid-template-columns:1.35fr 1fr;gap:60px;align-items:end}.hero h1{font-size:clamp(56px,9vw,124px);line-height:.92;letter-spacing:-.075em;margin:22px 0 0}.hero p{font-size:19px;color:#47514b;margin:0 0 1em;max-width:470px}.hero .small{font-size:14px;color:var(--muted);margin:0}
+.desk{background:#dce0d6;padding:55px 0 75px}
+.tool{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"write mail" "set mail";gap:16px 28px;align-items:start}
+.write{grid-area:write;background:var(--lime);padding:26px}.set{grid-area:set;background:var(--card);border:1px solid var(--ink);padding:26px}.mail{grid-area:mail;min-width:0}
+.write h2,.set h2,.panel h2{font-size:27px;letter-spacing:-.05em;line-height:1.1;margin:0 0 16px}
+label,.label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.write textarea,.write input{width:100%;padding:11px 12px;border:1px solid var(--ink);border-radius:0;background:#fff}.write textarea{display:block;min-height:124px;resize:vertical;font-size:18px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}.write .btn{width:100%}.write .btn:not(:disabled):hover{background:#fff}
+.tries{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14px}.tries button{background:none;border:0;border-bottom:1px solid;padding:3px 0}.tries button:hover{background:#fff}
+.ctl{border-top:1px solid var(--line);padding:15px 0 11px}.ctl:last-child{padding-bottom:0}.ctl label{display:flex;justify-content:space-between;gap:14px;margin:0;font-size:15px;text-transform:none;letter-spacing:0}.ctl output{text-align:right}.ctl small{display:block;font-size:13px;line-height:1.4;color:var(--muted);min-height:2.8em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p,0%) 100% no-repeat,#c3c9bf}input[type=range]::-moz-range-track{height:4px;background:#c3c9bf}input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:24px;margin-top:-10px;background:var(--lime);border:2px solid var(--ink);border-radius:0}input[type=range]::-moz-range-thumb{width:12px;height:20px;background:var(--lime);border:2px solid var(--ink);border-radius:0}
+.letter{background:#fff;border:1px solid var(--ink);box-shadow:10px 12px 0 #c6ccbf}.titlebar{background:var(--ink);color:#fff;padding:13px 24px;display:flex;justify-content:space-between;gap:16px;font-size:14px;font-weight:bold}.recall{background:var(--lime);border-bottom:1px solid var(--ink);padding:14px 24px;margin:0;font-weight:bold}
+.heads{margin:0;padding:8px 24px;border-bottom:1px solid var(--line);font-size:15px}.heads div{display:grid;grid-template-columns:70px 1fr;padding:7px 0}.heads div+div{border-top:1px solid #e4e6de}.heads dt{color:var(--muted)}.heads dd{margin:0;overflow-wrap:anywhere}.heads .sub{font-weight:bold}
+.body{padding:26px 24px 30px;min-height:290px;font-size:17px;overflow-wrap:anywhere}.body p{margin:0 0 1em;white-space:pre-line}.body p:last-child{margin:0}.body .fine{font-size:13px;color:var(--muted)}.body .empty{color:var(--muted)}
+.after{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.status{min-height:1.6em;margin:14px 0 0;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:45px 0 0}.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 18px 18px 0}.stats dt{font-size:14px;line-height:1.4;color:#4b564e}.stats dd{margin:0 0 4px;font-size:clamp(27px,3.4vw,44px);font-weight:900;letter-spacing:-.055em;line-height:1.1}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:45px}.panel{min-width:0}.panel dl{margin:0}.panel dl div{border-top:1px solid #a6afa4;padding:12px 0}.panel dt{font-weight:bold}.panel dd{margin:2px 0 0;color:#47514b}.panel p{margin:0;color:#47514b}
+.voices{background:var(--ink);color:#f1efe8;padding:75px 0}.voices .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end}.voices blockquote{margin:0}.voices p{font-size:clamp(25px,3.3vw,42px);font-weight:bold;letter-spacing:-.045em;line-height:1.15;margin:0 0 22px}.voices blockquote+blockquote p{font-size:22px;letter-spacing:-.03em;line-height:1.3}.voices footer{display:flex;align-items:center;gap:14px;font-size:14px;color:#c5ccc2}.voices img{width:52px;height:52px;object-fit:cover}
+.faq{padding-top:85px;padding-bottom:85px;display:grid;grid-template-columns:1fr 1.4fr;gap:60px}.faq h2{font-size:clamp(38px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:15px 0 18px}.faq dl{margin:0}.faq dt{font-weight:bold;font-size:20px;letter-spacing:-.03em;border-top:1px solid #a6afa4;padding-top:18px}.faq dd{margin:7px 0 22px;color:#47514b}
+body>footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px;border-top:1px solid #515b54}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}.footer-bottom span:last-child{max-width:720px}
+@media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"write" "mail" "set";gap:28px}.panels{grid-template-columns:1fr;gap:34px}.ctl small{min-height:0}}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.hero,.voices .wrap,.faq{grid-template-columns:1fr}.hero{padding-top:48px;padding-bottom:40px;gap:26px}.desk{padding:30px 0 60px}.stats{grid-template-columns:1fr 1fr}.voices .wrap{gap:50px}.faq{padding-top:60px;padding-bottom:60px;gap:20px}}
+@media(max-width:430px){.wrap{padding-left:18px;padding-right:18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}.write,.set{padding:20px 18px}.titlebar,.heads,.body,.recall{padding-left:18px;padding-right:18px}.letter{box-shadow:6px 8px 0 #c6ccbf}.after .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&amp;</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="../../#insights">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div><div class="eyebrow">Correspondence software</div><h1>Kind Regards.</h1></div>
+<div><p>Type what you mean. Kind Regards revises it, one draft at a time, until it is suitable for sending.</p>
+<p class="small">What you type stays on this page. It is not stored, and it is not sent to us or to anybody else. Actual sending remains your responsibility.</p></div>
+</div>
+
+<div class="desk"><div class="wrap">
+<div class="tool">
+<section class="write" aria-labelledby="w-h"><h2 id="w-h">What do you mean?</h2>
+<label for="msg">Your message, in plain English</label>
+<textarea id="msg" maxlength="600" autocomplete="off">Can you send me the report? I asked on Tuesday. I need it by Friday.</textarea>
+<div class="tries" id="tries" role="group" aria-label="Example messages"></div>
+<div class="two"><div><label for="to">To</label><input id="to" maxlength="30" autocomplete="off" value="Martin"></div><div><label for="from">From (optional)</label><input id="from" maxlength="30" autocomplete="off" placeholder="Your name"></div></div>
+<button class="btn primary" id="revise" type="button">Submit for revision</button>
+</section>
+
+<section class="mail" aria-labelledby="m-h">
+<div class="letter"><div class="titlebar"><span id="m-h">Draft 1</span><span id="m-s"></span></div>
+<p class="recall" id="recall" hidden></p>
+<dl class="heads"><div><dt>To</dt><dd id="h-to"></dd></div><div id="cc-row"><dt>Cc</dt><dd id="h-cc"></dd></div><div><dt>Subject</dt><dd class="sub" id="h-sub"></dd></div></dl>
+<div class="body" id="body"></div></div>
+<div class="after"><button class="btn primary" id="copy" type="button">Copy the email</button><button class="btn" id="reword" type="button">Reword</button><button class="btn" id="undo" type="button">Recall this message</button></div>
+<p class="status" id="status" role="status"></p>
+</section>
+
+<section class="set" aria-labelledby="s-h"><h2 id="s-h">Correspondence settings</h2>
+<div class="ctl"><label for="draft"><span>Draft</span><output id="draft-o" for="draft"></output></label><input id="draft" type="range" min="1" max="6" value="3" autocomplete="off"><small id="draft-n"></small></div>
+<div class="ctl"><label for="rank"><span>Your seniority</span><output id="rank-o" for="rank"></output></label><input id="rank" type="range" min="0" max="4" value="2" autocomplete="off"><small id="rank-n"></small></div>
+<div class="ctl"><label for="pa"><span>Passive aggression</span><output id="pa-o" for="pa"></output></label><input id="pa" type="range" min="0" max="5" value="2" autocomplete="off"><small id="pa-n"></small></div>
+<div class="ctl"><label for="cc"><span>Colleagues copied in</span><output id="cc-o" for="cc"></output></label><input id="cc" type="range" min="0" max="60" value="4" autocomplete="off"><small id="cc-n"></small></div>
+</section>
+</div>
+
+<dl class="stats" id="stats"></dl>
+<div class="panels">
+<section class="panel" aria-labelledby="n-h"><h2 id="n-h">What this means</h2><dl id="notes"></dl></section>
+<section class="panel" aria-labelledby="r-h"><h2 id="r-h">Expected replies</h2><dl id="replies"></dl></section>
+<section class="panel" aria-labelledby="l-h"><h2 id="l-h">Revision history</h2><dl id="log"></dl></section>
+</div>
+</div></div>
+
+<section class="voices" aria-label="From the leadership team"><div class="wrap">
+<blockquote><p>“A colleague once emailed me the word ‘yes’. I had to ring them to find out what was wrong.”</p><footer><img src="../../assets/sophie.webp" alt=""><span>Sophie Bennett<br>Head of People &amp; Culture</span></footer></blockquote>
+<blockquote><p>“Draft one is usually the email.”</p><footer><img src="../../assets/daniel.webp" alt=""><span>Daniel Mercer<br>Chief Technology Officer</span></footer></blockquote>
+</div></section>
+
+<section class="wrap faq" aria-labelledby="faq"><div><div class="eyebrow">Common questions</div><h2 id="faq">Further to<br>your query.</h2></div><dl>
+<dt>Does Kind Regards use artificial intelligence?</dt><dd>No. It uses a list of phrases, which Daniel Mercer was asked to compile from the emails he had been sent that week.</dd>
+<dt>Which draft should I send?</dt><dd>The sixth. By that stage every reviewer has approved it, and there is nothing left in it that anyone could reply to.</dd>
+<dt>Why do emails become shorter when I am Chief Executive?</dt><dd>At that level, the explaining is done by the people who receive them.</dd>
+<dt>Can I recall a message?</dt><dd>You can try. Recalling a message is the most reliable way we have found to have it read.</dd>
+<dt>Is there a setting for being direct?</dt><dd>Yes. It is draft one.</dd>
+</dl></section>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell &amp; Bell. All strategic rights reserved.</span><span>Bramwell &amp; Bell, its leadership team and its products are fictional, and this page is a work of satire. The emails are real enough to send. We would suggest reading them first.</span></div></div></footer>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var seed=0,recalled=false,current=null;
+var TRIES=['No.','Who ate my lunch?','I can’t make Thursday.','The printer is broken again.','Your idea is terrible.','I quit.'];
+var RANKS=[['Graduate','Apologises for writing.'],['Coordinator','Has been asked to chase this.'],['Manager','Writes on behalf of the process.'],['Director','Leaves it with you.'],['Chief Executive','Messages become shorter, and take longer to understand.']];
+var TONES=[['None','You are pleased to be writing.'],['Implied','Only you will know.'],['Per my last email','They will know as well.'],['As you are aware','They were not aware.'],['For the avoidance of doubt','There is no doubt.'],['Regards','The word “kind” has been withdrawn.']];
+var DRAFTS=[['1 of 6','As you wrote it.'],['2 of 6','Softened.'],['3 of 6','Aligned.'],['4 of 6','Made strategic.'],['5 of 6','Cleared for circulation.'],['6 of 6','Final. The message has been removed.']];
+
+/* 1. Reading the message */
+var AUX={can:'can',could:'could',will:'will',wo:'will',would:'would',should:'should',do:'do',does:'does',did:'did',is:'is',are:'are',was:'was',were:'were',have:'have',has:'has',had:'had',must:'must',need:'need'};
+function cased(from,to){return /^[A-Z]/.test(from)?to.charAt(0).toUpperCase()+to.slice(1):to}
+function expand(s){
+  return s.replace(/\bcan't\b/gi,function(m){return cased(m,"can not")}).replace(/\b(wo|could|would|should|do|does|did|is|are|was|were|have|has|had|must|need)n't\b/gi,function(m,a){return cased(m,AUX[a.toLowerCase()])+' not'})
+    // "why did not you" becomes "why did you not"
+    .replace(/\b(can|could|will|would|should|do|does|did|is|are|was|were|have|has|had) not (you|we|I|they|he|she|it)\b/g,'$1 $2 not').replace(/^(Can|Could|Will|Would|Should|Do|Does|Did|Is|Are|Was|Were|Have|Has|Had) not (you|we|I|they|he|she|it)\b/,'$1 $2 not')
+    .replace(/\bcan not\b/g,'cannot').replace(/\bCan not\b/g,'Cannot')
+    .replace(/\bI'm\b/gi,'I am').replace(/\b(you|we|they)'re\b/gi,'$1 are').replace(/\b(\w+)'ll\b/gi,'$1 will').replace(/\b(\w+)'ve\b/gi,'$1 have').replace(/\blet's\b/gi,function(m){return cased(m,'let us')})
+    .replace(/\b(I|you|we|they|he|she|it)'d (better|been)\b/gi,'$1 had $2').replace(/\b(I|you|we|they|he|she|it)'d\b/gi,'$1 would')
+    .replace(/\b(it|that|there|he|she|what|where|who|how|here|when)'s (been|got|gone|eaten|taken|stolen|had|made|broken)\b/gi,'$1 has $2').replace(/\b(it|that|there|he|she|what|where|who|how|here|when)'s\b/gi,'$1 is')
+    .replace(/\bgonna\b/gi,'going to').replace(/\bwanna\b/gi,'want to').replace(/\b(pls|plz)\b/gi,'please').replace(/\bi\b(?=[ ,]|$)/g,'I').replace(/\bu\b/g,'you').replace(/\bur\b/g,'your');
+}
+function clean(s){
+  return s.replace(/\b(?:absolute(?:ly)? )?(?:mother)?(?:fucking|fuckin|bloody|sodding|goddamn|effing|freaking|flipping) ?/gi,'')
+    .replace(/\b(the fuck|the hell|on earth) /gi,'').replace(/\b(bullshit|horseshit|shit|shite|crap|bollocks)\b/gi,'suboptimal').replace(/\b(idiots?|morons?|wankers?|dickheads?|arseholes?|assholes?|bastards?|twats?|pricks?|cunts?)\b/gi,function(m){return 'valued colleague'+(/s$/i.test(m)?'s':'')}).replace(/^\s*(fuck|piss|sod|bugger) off\b/i,'go away').replace(/\b(fuck|screw) (you|this|that|it)\b/gi,'I disagree').replace(/\s{2,}/g,' ').trim();
+}
+var LOWER=/^(the|a|an|this|that|these|those|my|your|our|his|her|its|their|it|he|she|we|you|they|there|here|someone|somebody|everyone|everybody|nobody|no|one|some|all|most|many|any|nothing|everything|something|if|when|what|where|who|why|how|which|whose|is|are|was|were|do|does|did|has|have|had|can|could|will|would|should|not|as|at|in|on|for|to|from|with|because|every|each|both|after|before|until|unless|today|tomorrow|yesterday|lunch|dinner|coffee|work|people|colleagues|meetings|maybe|perhaps)$/i;
+function first(s){return (s.match(/^[^\s,]+/)||[''])[0]}
+function embeddable(s){var f=first(s);return /^I$/.test(f)||LOWER.test(f)||/^[a-z]/.test(f)}
+function lower(s){var f=first(s);return f==='I'||/^[A-Z]{2}/.test(f)?s:s.charAt(0).toLowerCase()+s.slice(1)}
+function upper(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var VERBS=/^(send|give|get|fix|call|ring|phone|email|write|read|reply|respond|answer|stop|start|finish|do|make|come|go|help|tell|ask|check|look|bring|take|put|move|pay|buy|order|book|cancel|change|update|delete|remove|add|sign|print|return|leave|let|wait|try|use|keep|turn|clean|wash|empty|close|open|shut|share|show|explain|talk|speak|meet|join|find|follow|forward|copy|approve|review|submit|complete|sort|speed|slow|work|listen|remember|forget|consider|confirm|hire|sack|fire|promote|invite|arrange|schedule|postpone|replace|refill|install|restart|reset|test|deploy|merge|push|pull|upload|download|attach|chase|contact|see|have|be|bin|drop|pick|hand|set|run|build|write|draft|prepare|order|water|feed|microwave|heat|eat|mind|ignore|act|decide|choose|think|learn|teach|train|support|resend|redo|undo|undertake|rewrite|provide|collect|deliver|organise|organize|plan|consult|lend|pass|save|send|sit|stand|stay|switch|wear|unmute|mute|lock|unlock|hold|double-check|proofread)$/i;
+
+// Each pattern turns one plain sentence into one acceptable sentence. First match wins.
+var RULES=[
+ [/^(?:no|nope|no way|absolutely not|never)$/i,'refusal',['I do not think we are quite there yet','I am not in a position to support this at the present time','I would like us to keep this under review, indefinitely']],
+ [/^(?:yes|yep|yeah|yup|ok|okay|sure|fine|agreed|i agree|sounds good)$/i,'agree',['I am supportive of this in principle','I have no objections that I would wish to put in writing']],
+ [/^(?:thanks|thank you|cheers|ta|many thanks|thanks a lot)(?: (?:so|very) much)?(?: .*)?$/i,'thanks',['Your contribution has been noted, with thanks','I would like to place my thanks on record']],
+ [/^(?:hi|hello|hey|good morning|morning|good afternoon)(?: there| all| everyone| team)?$/i,'greet',['I am writing to make contact','I wanted to open a channel of communication']],
+ [/^(?:i am )?(?:(?:so|very|really) )?sorry$/i,'sorry',['I would like to acknowledge the position we find ourselves in','I regret that this was experienced as it was']],
+ [/^(?:i am )?(?:(?:so|very|really) )?sorry (?:for|about) (.+)$/i,'sorry',['I would like to acknowledge the matter of $1, and the learning it has generated']],
+ [/^(?:i am )?(?:(?:so|very|really) )?sorry(?:,| that| but| if)? (.+)$/i,'sorry',['I would like to acknowledge the following, without accepting it: $1']],
+ [/^i (?:quit|resign|am quitting|am resigning|am leaving(?: the company| my job)?)( .+)?$/i,'news',['I have taken the decision to pursue opportunities outside the organisation, principally that of not working here']],
+ [/^you are (?:fired|sacked|dismissed)$/i,'news',['Your role will be continuing without you']],
+ [/^i love you$/i,'news',['I hold you in the highest professional regard']],
+ [/^(?:shut up|be quiet)$/i,'request',['I wonder whether we might allow some space for reflection, beginning with yours']],
+ [/^(?:go away|leave me alone|get lost)$/i,'refusal',['I would suggest we pick this up at a later date, which I will not be proposing']],
+ [/^(?:hurry up|hurry|get a move on)$/i,'request',['I would welcome an increase in pace']],
+ [/^(?:help|help me|i need help)$/i,'request',['I would welcome some additional resource at this time']],
+ [/^(?:happy|merry) (christmas|xmas|new year|birthday|easter)(?: .+)?$/i,'greet',['Please accept my good wishes in respect of $1, where applicable']],
+ [/^(?:well done|good job|great job|good work|great work|nice work|congratulations|congrats)(?: .+)?$/i,'thanks',['Your recent performance has come to my attention, and no further action will be taken']],
+ [/^(?:there is a fire|fire|(.+) is on fire)$/i,'news',['We are experiencing an unplanned thermal event, and colleagues may wish to make their way outside when convenient']],
+ [/^i do not know$/i,'refusal',['I will take that away']],
+ [/^i do not know ((?:why|how|what|who|where|when|whether|if|which) .+)$/i,'refusal',['I do not currently have sight of $1']],
+ [/^i do not care(?: about (.+))?$/i,'refusal',['I am comfortable with whichever outcome is reached, and with not being told']],
+ [/^i do not understand (.+)$/i,'question',['I would welcome some clarity on $1']],
+ [/^i do not understand$/i,'question',['I would welcome some clarity']],
+ [/^i do not think(?: that)? (.+)$/i,'refusal',['I am not yet persuaded that $1']],
+ [/^i do not (?:want|wish) to (.+)$/i,'refusal',['I do not currently have the appetite to $1']],
+ [/^i do not (?:want|need) (.+)$/i,'refusal',['I am unable to identify a requirement for $1']],
+ [/^i do not (?:like|love|trust) (.+)$/i,'complaint',['I have some reservations around $1']],
+ [/^i (?:really )?(?:hate|dislike|cannot stand) (.+)$/i,'complaint',['I have some reservations around $1']],
+ [/^i (?:really )?(?:love|like|enjoy) (.+)$/i,'agree',['I am broadly supportive of $1']],
+ [/^i (?:cannot|am unable to|am not able to) (.+)$/i,'refusal',['I am not currently in a position to $1','I regret that I do not have the capacity to $1']],
+ [/^i (?:will not|refuse to|am not going to) (.+)$/i,'refusal',['It is not my present intention to $1']],
+ [/^i am not (\w+ing\b.*)$/i,'refusal',['I will not be $1 on this occasion']],
+ [/^i (?:am|will be|am going to be|am running)(?: running)?(?: (?:a bit|a little|very|so))? late(?: (?:for|to) (.+))?$/i,'news',['My arrival is now proceeding to a revised timeline']],
+ [/^i am (?:sick|ill|unwell|not well|poorly)( .+)?$/i,'news',['I am unavailable today, for reasons I would be happy to describe']],
+ [/^i forgot to (.+)$/i,'sorry',['The requirement to $1 was not captured on my action list']],
+ [/^i forgot(?: about)? (.+)$/i,'sorry',['The matter of $1 was not captured on my action list']],
+ [/^i forgot$/i,'sorry',['The matter was not captured on my action list']],
+ [/^i (?:disagree|do not agree)(?: with (.+))?$/i,'complaint',['I see this slightly differently, and would welcome your seeing it that way too']],
+ [/^you are (?:wrong|mistaken|incorrect)(?: .+)?$/i,'complaint',['I see this slightly differently, and would welcome your seeing it that way too']],
+ [/^i think(?: that)? (.+)$/i,'news',['My initial sense is that $1']],
+ [/^i (?:want|would like|need|have) to (.+)$/i,'news',['It is my intention to $1, subject to capacity']],
+ [/^i (?:want|need|would like) you to (.+)$/i,'request',['It would be helpful if you were able to $1']],
+ [/^i (?:want|need|would like) (.+)$/i,'request',['I have an identified requirement for $1']],
+ [/^(?:let us) (.+)$/i,'request',['I would propose that we $1']],
+ [/^we (?:should|need to|must|have to|ought to) (?!not\b)(.+)$/i,'request',['There is an opportunity for us to $1']],
+ [/^(?:you|you all) (?:should|need to|must|have to|ought to|had better) (?!not\b)(.+)$/i,'request',['It would be helpful if you were able to $1']],
+ [/^(.+?) (is|are) (?:still )?(?:broken|not working|down|bust|knackered|faulty)( again| still)?$/i,'news',['$1 $2 not currently operating as intended$3']],
+ [/^(.+?) (does|do) not work( again| any ?more)?$/i,'news',['$1 $2 not currently operate as intended$3']],
+ [/^(.+?) (is|are) (?:(?:so|very|really|just|quite|completely|utterly|still) )*(?:a )?(?:bad|terrible|awful|rubbish|stupid|useless|pointless|dreadful|poor|suboptimal|ridiculous|dumb|garbage|trash)(?: (ideas?|plans?|things?))?$/i,'complaint',['$1 $2 not without learning opportunities']],
+ [/^(.+?) (is|are|was|were) (?:a )?(?:mistakes?|disasters?|mess|fiasco)$/i,'complaint',['$1 $2 not without learning opportunities']],
+ [/^(.+?) (is|are) (?:(?:so|very|really|always|still) )*(?:late|overdue)( again)?$/i,'complaint',['$1 $2 proceeding to a revised timeline$3']],
+ [/^(.+?) (is|are) wrong$/i,'complaint',['$1 $2 not fully aligned with my understanding']]
+];
+var QRULES=[
+ [/^(?:please )?(?:can|could|will|would) you (?:please |just )*(?!not\b)(.+)$/i,'request','$1'],
+ [/^(?:any|is there any|are there any) (?:news|updates?|progress)(?: (?:on|about|with|from) (.+))?$/i,'chase','$1'],
+ [/^(?:have you|did you) (.+)$/i,'confirm','$1']
+];
+function fill(t,m){return t.replace(/\$(\d)/g,function(_,i){return m[i]||''})}
+function parse(raw){
+  var t=raw.replace(/[‘’`]/g,"'").replace(/[“”]/g,'"').replace(/\s*\n+\s*/g,'\n').trim(),out=[];
+  t=t.replace(/^(hi|hello|hey|dear)\s+[A-Za-z]+\s*[,\n]\s*(?=\S)/i,'');
+  (t.replace(/\b(Mr|Mrs|Ms|Dr|St|e\.g|i\.e|etc)\.(?=\s)/g,'$1\u0001').match(/[^\n]*?[.!?]+(?=\s|$)|[^\n]+/g)||[]).forEach(function(x){
+    x=x.replace(/\u0001/g,'.').trim();var q=/\?[!?.]*$/.test(x),s=x.replace(/[.!?,;:]+$/,'').trim();
+    if(!/[A-Za-z0-9]/.test(s))return;
+    s=clean(expand(s)).replace(/^(?:and|but|also|so|oh|just|anyway)\b,?\s+(?=\S)/i,'').replace(/^(?:well|look|listen|right|ok|okay|yes|hey),\s+(?=\S)/i,'');
+    if(s)out.push(read(s,q));
+  });
+  return out;
+}
+function read(s,q){
+  var i,m,name=s.match(/^[A-Z][a-z]+, (.+)$/);
+  if(name&&(VERBS.test(first(name[1]))||/^(please|can|could|will|would) /i.test(name[1])))s=name[1];
+  var p=s.replace(/^please,?\s+/i,'').replace(/,?\s+please$/i,'');
+  for(i=0;i<QRULES.length;i++)if((q||i===0)&&(m=p.match(QRULES[i][0])))return{kind:QRULES[i][1]==='confirm'?'question':QRULES[i][1],core:i===2?upper(p):(m[1]||''),frame:QRULES[i][1]==='confirm'?'question':QRULES[i][1]};
+  if(q)return p.split(' ').length<4&&!/^(who|what|why|when|where|how|which|whose|is|are|was|were|am|do|does|did|has|have|had|can|could|will|would|shall|should|may|might|must|really|seriously|no|yes)$/i.test(first(p))?{kind:'question',core:lower(p),frame:'appetite'}:{kind:'question',core:p,frame:'question'};
+  if(m=p.match(/^(?:do not|never) (.+)$/i))return{kind:'request',core:m[1],frame:'dont'};
+  var order=VERBS.test(first(p))&&/^\w+ (me|us|him|her|them|everyone|[A-Z][a-z]+) /.test(p);
+  for(i=0;i<RULES.length;i++)if(!(order&&/^\^\(\.\+\?\)/.test(RULES[i][0].source))&&(m=p.match(RULES[i][0])))return{kind:RULES[i][1],m:m,forms:RULES[i][2],frame:'form',core:p};
+  if(VERBS.test(first(p))&&!/^\w+ (?:(?!me |us |him |her |them |it |the |a |an |my |your |our |this |that |everyone |what |who |how |if )\w+ )?(is|are|was|were|has|will)\b/i.test(p))return{kind:'request',core:lower(p),frame:'request'};
+  return{kind:'news',core:p,frame:'news'};
+}
+
+/* 2. Vocabulary. Like for like, so that the grammar survives even if the meaning does not. */
+var DAY='(monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
+var WORDS3=[['by '+DAY,'by close of play on $1'],['by (today|tomorrow)','by close of play $1'],['asap|as soon as possible','at your earliest convenience'],['asked(?= (?:on|last|yesterday|before|twice|already|again|you on|you last|you yesterday|you twice|you already))( you)?','reached out$1'],['fix','remediate'],['helping','supporting'],['help','support'],['problem','challenge'],['problems','challenges'],['mistakes?','learning'],['idea','proposal'],['ideas','proposals'],['boss','line manager'],['a chat','a conversation'],['talk to|speak to','engage with'],['talk about','discuss'],['look at','review'],['start','commence'],['stop','cease'],['buy','procure'],['try to','endeavour to'],['because','on the basis that'],['about(?! \\d)','regarding'],['right now|now(?=$|,| and)','at this point in time'],['soon','in due course'],['a lot of|lots of|loads of','a significant volume of'],['busy','at capacity'],['tired|exhausted','operating at reduced capacity'],['people','colleagues'],['terrible|awful|rubbish|stupid|useless|dreadful|bad','suboptimal'],['difficult','challenging'],['on holiday','on annual leave'],['ate|eaten','consumed'],['stole|stolen','reallocated'],['again$','on a further occasion'],['make(?= '+DAY+')','accommodate']];
+var WORDS4=[['(the|my|your|that|this|a) report','$1 reporting output'],['meetings','touchpoints'],['meeting','touchpoint'],['lunch','midday provision'],['printer','print solution'],['printers','print solutions'],['computer|laptop','device'],['desk','workstation'],['fridge','shared chilled storage'],['kitchen','shared catering environment'],['biscuits','hospitality items'],['mug','personal drinking vessel'],['a coffee','a hot beverage'],['fish','seafood'],['weekend','non-core period'],['money','budgetary resource'],['project','programme of work'],['team','function'],['plan','roadmap'],['deadline','aspirational date'],['customers','stakeholders'],['customer','stakeholder'],['clients','stakeholders'],['client','stakeholder'],['work(?= on)','progress activity'],['email','item of correspondence','(?:the|an|my|your|this|that|last) '],['chair','seating solution','(?:the|a|my|your) ']];
+function compile(list){return list.map(function(w){return[new RegExp((w[2]?'(?<=\\b'+w[2]+')':'\\b')+'(?:'+w[0]+')(?=$|[^\\w-])','gi'),w[1]]})}
+var L3=compile(WORDS3),L4=compile(WORDS4);
+function vocab(s,level){
+  if(level<3)return articles(s);
+  (level>3?L3.concat(L4):L3).forEach(function(w){s=s.replace(w[0],function(m){var a=arguments,r=w[1].replace(/\$(\d)/g,function(_,i){return typeof a[i]==='string'?a[i]:''});return cased(m,r)})});
+  return articles(s);
+}
+function articles(s){
+  return s.replace(/\b(a)n (?=[bcdfgjklmnpqrstvwyz])/gi,'$1 ').replace(/\b(a) (?=[aio]|e(?!u))(?!one\b|once\b)/g,'an ');
+}
+
+/* 3. Composition */
+function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function pick(a,k){return a[(hash(String(k))+seed)%a.length]}
+var FRAMES={
+ request:[['I would be grateful if you could $','If you have a moment, could I ask you to $?','Would you be able to $?'],['When you have capacity, I would be grateful if you could $','Could I ask you to pick up an action, namely to $?','It would be really helpful if you could $'],['In order to unlock progress, I would be grateful if you could $','There is an ask here, which is for you to $','To maintain momentum, could I invite you to $?']],
+ dont:[['I would be grateful if you did not $','Could I ask you not to $?'],['Going forward, I would be grateful if you did not $'],['In the interests of a positive working environment, could I invite colleagues not to $?']],
+ question:[['I wanted to ask the following: $?','I had a quick question: $?'],['I would welcome your steer on the following: $?','Could I sense-check something with you? $U?'],['The strategic question, as I see it, is as follows: $?','I would like to open a dialogue around the following: $?']],
+ appetite:[['I wanted to ask whether there is any interest in the following: $'],['I would like to gauge the appetite for the following: $'],['I would like to test the organisational appetite for the following: $']],
+ news:[['I wanted to let you know that $','I should also mention that $','It is perhaps worth adding that $'],['By way of an update, $','For completeness, $','I would also like to surface the fact that $'],['In the spirit of transparency, I can confirm that $','It should also be recognised that $','As part of the wider picture, $']],
+ loose:[['I wanted to share the following. $U','I should also mention the following. $U'],['By way of an update: $U','For completeness: $U'],['In the spirit of transparency, I can share the following. $U','The wider picture is as follows. $U']]
+};
+function sentence(x,i,level,used){
+  var core=vocab(x.core,level),t;
+  if(x.frame==='form'){t=fill(x.forms[(hash(x.core)+level+seed)%x.forms.length],x.m.map(function(v,k){return k&&v?(k===1&&/^\$1/.test(x.forms[0])?v:embeddable(v)?lower(v):v):v}));t=vocab(upper(t),level);if(x.kind==='complaint'||x.kind==='news')t=t.replace(/ on a further occasion$/,', and this is not the first occasion').replace(/ again$/,', and this is not the first occasion')}
+  else if(x.frame==='chase')t=core?'I would welcome an update on '+(embeddable(core)?lower(core):core)+', where one exists':'I would welcome an update, where one exists';
+  else{
+    var f=x.frame==='news'&&!embeddable(core)?'loose':x.frame,opts=FRAMES[f][Math.min(level,4)-2].filter(function(t){return i||!/also|adding|completeness|wider picture/.test(t)}),k=(hash(x.core)+seed)%opts.length,n=0;
+    while(used[opts[k]]&&n++<opts.length)k=(k+1)%opts.length;
+    used[opts[k]]=1;t=opts[k].replace('$U',function(){return upper(core)}).replace('$',function(){return f==='question'&&!embeddable(core)?core:lower(core)});
+  }
+  return upper(t)+(/[?]$/.test(t)?'':'.');
+}
+var SHORT={request:['Where are we on this?','Can someone pick this up?'],chase:['Where are we on this?'],question:['Thoughts?','Who owns this?'],refusal:['Not now.','Let’s revisit.'],complaint:['Not where I’d hoped.','Let’s do better.'],agree:['Fine.'],thanks:['Good.'],sorry:['Lessons learned.'],greet:['Yes?'],news:['Noted. Who is across this?','Let’s discuss.']};
+function subject(xs,o){
+  var base={request:'Quick favour',chase:'Quick update',question:'Quick question',refusal:'Quick thought',complaint:'Some thoughts',agree:'Quick response',thanks:'Thank you',sorry:'A note from me',greet:'Introduction',news:'Quick update'}[xs[0].kind],s;
+  if(o.level===1)return'(no subject)';
+  if(o.rank===4)return o.level<4?'This':'';
+  s=[null,null,base,'Following up: '+lower(base),'RE: Following up: '+lower(base)+' and next steps','FW: RE: Following up: '+lower(base)+' and next steps (for visibility)','FW: RE: Following up (FINAL v6)'][o.level];
+  return (o.pa>=4?'REMINDER: ':'')+s;
+}
+function names(o){
+  var who=o.to||'The recipient',l=[o.rank===4?'The Board':'Your line manager',who+(/s$/.test(who)?'’':'’s')+' line manager','Helen Cartwright','Colin Fairweather','Sophie Bennett','Graham P. Scale','Legal','Janine Holt (on leave)','Janine Holt (a different one, external)','Facilities','Maureen Tuck','Somebody who left in March'];
+  return l.slice(0,Math.min(o.cc,o.cc>12?8:12));
+}
+function signature(o){return (o.from?o.from+'\n':'')+RANKS[o.rank][0]}
+function compose(o){
+  var xs=o.xs,L=o.level,p=[],used={},r=o.rank,a=o.pa,to=o.to,say=function(x){if(x)p.push({t:x})};
+  if(L===1){say(o.raw);if(o.from)say(o.from);return p}
+  if(r===4){
+    if(L===2)say(xs.map(function(x){return upper(x.frame==='dont'?'do not '+x.core:x.frame==='chase'?'any update'+(x.core?' on '+x.core:''):x.core)+(/question|appetite|chase/.test(x.frame)?'?':'.')}).join(' '));
+    else say(L===3?pick(SHORT[xs[0].kind],xs[0].core):L===4?'Let’s pick this up.':L===5?'Noted.':'Thx');
+    say(['','As discussed.','I thought we had covered this.','Surprised to be asking.','Not what we agreed.','Disappointing.'][a]);
+    if(o.cc)say(o.cc<10?'Copying a few people.':'Copying everyone.');
+    say((o.from?o.from.charAt(0).toUpperCase()+'\n\n':'')+'Sent from my phone');return p;
+  }
+  var hello=a>=5?(to||'Colleague')+',':a>=3?(to?to+',':'Dear colleague,'):r===0?'Hi '+(to||'there')+',':r===3?(to||'All')+',':L>=5?'Dear '+(to||'colleague')+',':'Hi '+(to||'there')+',';
+  say(hello);
+  var open=[];
+  if(r===0)open.push(pick(['So sorry to bother you, I know how busy you are.','Sorry to trouble you with this, and please do ignore it if you are busy.'],o.raw));
+  else if(a<4)open.push(r===3?'I will keep this brief.':L===2?'I hope you are well.':pick(['I hope this email finds you well.','I trust you are keeping well.'],o.raw));
+  if(a===1)open.push('This is just a gentle nudge.');
+  if(a===2)open.push('Per my last email, I am conscious that this may have slipped down your inbox.');
+  if(a===3)open.push('As you will be aware from my last email, and the one before it, this remains outstanding.');
+  if(a===4)open.push('Forgive me if I have missed your reply. I have checked, and I have not.');
+  if(a===5)open.push('I refer to my previous emails, which I have attached again for ease of reference.');
+  if(r===1)open.push('I have been asked to chase this.');
+  say(open.join(' '));
+  if(L===6){
+    say('Further to the above, I am writing to confirm that the matter has been considered in full.');
+    say('The position remains as previously understood. Colleagues are thanked for their engagement, both in this matter and in general.');
+    say('No action is required at this stage. Action may have been required at an earlier stage.');
+  }else{
+    if(L===4)say('To set this in context, we are all working towards the same outcomes, and it is important that we do so in an aligned way.');
+    if(L===5)say('This email is intended to provide clarity, and should be read alongside any other emails that have been intended to do so.');
+    var keep=L===5?xs.slice(0,1):xs,rest=xs.length-keep.length,lines=keep.map(function(x,i){return sentence(x,i,L,used)});
+    if(L<4)say(lines.join(' '));else lines.forEach(say);
+    if(L===3)say('It would be good to get aligned on this, so that we are all on the same page going forward.');
+    if(L===4)say('Next steps:\n1. '+(to||'You')+' to take the above away.\n2. Me to await the outcome.\n3. All to note that there are next steps.');
+    if(rest)say(rest===1?'One further point has been moved to an appendix. The appendix is not attached.':['','','Two','Three','Four','Five','Six'][rest]?['','','Two','Three','Four','Five','Six'][rest]+' further points have been moved to an appendix. The appendix is not attached.':'A number of further points have been moved to an appendix. The appendix is not attached.');
+    if(L===5)say('Nothing in this email should be taken as a request, a commitment or an opinion.');
+  }
+  if(a===3)say('As I am sure you will appreciate, I would not normally need to follow this up.');
+  if(a===4)say('For the avoidance of doubt, I have set this out as simply as I can.');
+  if(a===5)say('I trust that this is now clear. I will assume that silence indicates agreement, as I have had to on previous occasions.');
+  var who=names(o);
+  if(o.cc)say(o.cc<=2?'I have copied in '+who.map(function(n){return n==='Your line manager'?'my line manager':n===who[1]&&to?n:n.replace(/^The /,'the ')}).join(' and ')+' for visibility.':o.cc<10?'I have copied in a small number of colleagues for visibility.':o.cc<30?'A number of colleagues are copied in. If you are unsure why you are receiving this, please feel free to stay.':o.cc<60?'I have copied in everybody who may be affected by this email, including by receiving it.':'I have copied in all staff. I would ask that nobody replies to all.');
+  if(r===0)say(a>=3?'No worries if not, although I have made a note of it.':'No worries at all if not!');
+  if(r===1&&a<4)say('Do let me know if you have any questions, and I will find out who can answer them.');
+  if(r===2&&a<4&&L<6)say('Happy to discuss.');
+  if(r===3)say('I will leave this with you.');
+  say((a===0?'Warmest regards,':a<3?'Kind regards,':a===3?'With regards,':a===4?'Regards,':'Regards.')+'\n'+signature(o));
+  if(L>=5)p.push({fine:true,t:'This email is confidential. If you have received it in error, please forget it. Please consider the environment before printing this email, and the recipient before sending it.'});
+  return p;
+}
+
+/* 4. Supporting documentation */
+var MEANING=[['Per my last email','You did not read it.'],['gentle nudge','This is not gentle.'],['I have checked, and I have not','You have not replied.'],['attached again for ease of reference','I have kept all of them.'],['remains outstanding','It is late, and it is yours.'],['For the avoidance of doubt','I am now writing for a third party.'],['silence indicates agreement','You have agreed.'],['I would be grateful','This is an instruction.'],['Could I ask you to','This is an instruction.'],['Could I invite','This is an instruction.'],['could I invite','This is an instruction.'],['When you have capacity','Today.'],['There is an ask here','I am the one asking.'],['not quite there yet','No.'],['quite there yet','No.'],['at the present time','Or later.'],['under review','No.'],['not currently in a position to','I can, but I will not.'],['do not have the capacity','I have looked at the invitation.'],['some reservations around','I hate it.'],['learning opportunities','It is terrible.'],['slightly differently','Completely differently.'],['initial sense','Final position.'],['not yet persuaded','I will not be persuaded.'],['an opportunity for us to','You will be doing it.'],['It would be helpful if','It is compulsory.'],['identified requirement','I want it.'],['take that away','I will not be bringing it back.'],['supportive of this in principle','Not in practice.'],['pursue opportunities outside','I have already cleared my desk.'],['welcome your steer','I need somebody else to have decided this.'],['sense-check','I have already done it.'],['open a dialogue','I have a complaint.'],['unplanned thermal event','Fire.'],['revised timeline','Late.'],['not currently operat','Broken.'],['for visibility','So that there are witnesses.'],['on the same page','My page.'],['get aligned','Agree with me.'],['the same outcomes','We are not.'],['Nothing in this email','Including this.'],['The appendix is not attached','There is no appendix.'],['the matter has been considered','Nobody remembers what it was.'],['No action is required at this stage','You are too late.'],['I will leave this with you','It was never mine.'],['No worries','There are worries.'],['Happy to discuss','Please do not ring.'],['find you well','I have not wondered.'],['finds you well','I have not wondered.'],['I will keep this brief','It has been kept long.'],['Where are we on this?','I have just remembered this.'],['Thoughts?','I have not read it.'],['Who owns this?','It had better not be me.'],['Let’s pick this up','You pick this up.'],['Noted','I have not read it.'],['Thx','Unclear. A meeting has been arranged to interpret it.'],['Let’s discuss','You will be discussing it.'],['Let’s revisit','No.'],['As discussed','We have not discussed it.'],['Disappointing','You may wish to update your CV.'],['Sent from my phone','I am sitting at my desk.'],['Warmest regards','You barely know each other.'],['Kind regards','Regards.'],['With regards','The warmth has been removed.'],['Regards.','This is the end of the relationship.'],['Regards,','They will notice.']];
+var LOG=[['You','Wrote the message.'],['Sophie Bennett','Added warmth. The original beginning has been moved to the middle.'],['Daniel Mercer','Suggested sending draft one. The suggestion has been noted.'],['Graham P. Scale','Asked for it to be more strategic. Did not elaborate.'],['Helen Cartwright','Removed anything that could be relied upon.'],['All reviewers','Approved unanimously, following removal of the message.']];
+var LOGC=[LOG[0],['Sophie Bennett','Added warmth. The Chief Executive took it out again.'],['Daniel Mercer','Observed that it is now quite good.'],['Graham P. Scale','Approved. Felt it sounded like him.'],['Helen Cartwright','Filed it. There was nothing to amend.'],['All reviewers','Approved, each with a different understanding of it.']];
+function replies(o){
+  var L=o.level,req=/request|chase/.test(o.xs[0].kind),who=o.to||'The recipient',r=[];
+  var main=L===1?(o.pa>2?'“Fine.”':req?'“Done.”':'“OK.”'):o.rank===4?(L===2?'“On it.”':'“Absolutely. I will get the team onto it.” Then, to the team: “Does anyone know what this is?”'):L===6?'“Thanks for this. Very clear.”':o.pa===5?'Has asked for a meeting, with Sophie Bennett present.':o.pa>=3?'“Per my reply of last week, attached.”':L>=4?'“Thanks for this. Is there anything you need from me?”':req?'“No problem, will do.”':'“Thanks for letting me know.”';
+  r.push([who,main]);
+  if(o.cc>=3)r.push(['Colin Fairweather, to all','“Just adding my support.”']);
+  if(o.cc>=9)r.push(['Maureen Tuck, to all','“Please take me off this list.”']);
+  if(o.cc>=16)r.push(['Keith Barraclough, to all','“Please stop replying to all.”']);
+  if(o.cc>=30)r.push(['Owen Pritchard, to all','“Is this about the fridge?”']);
+  if(o.cc>=45)r.push(['Janine Holt, to all','Out of office. Repeated each time somebody replies.']);
+  if(o.cc>=60)r.push(['IT, to all','“Email will be unavailable this afternoon. Please look out for an email about this.”']);
+  return r;
+}
+var STOP=/^(the|a|an|i|you|it|is|are|was|to|of|and|or|in|on|by|for|me|my|your|we|be|this|that|have|has|had|do|did|does|not|can|could|will|would|am|at|with|as|so|but|they|he|she|if|us|our|please|from|who|what|why|when|where|how)$/;
+function tokens(s){return expand(s.replace(/[‘’`]/g,"'")).toLowerCase().match(/[a-z0-9]+/g)||[]}
+function surviving(raw,text){
+  var all=tokens(raw),c=all.filter(function(w){return !STOP.test(w)}),t={};if(!c.length)c=all;
+  tokens(text).forEach(function(w){t[w]=1});return c.length?Math.round(c.filter(function(w){return t[w]}).length/c.length*100):0;
+}
+function count(s){return (s.match(/\S+/g)||[]).length}
+function dur(m){if(m<1)return Math.max(1,Math.round(m*60))+' sec';if(m<60)return Math.round(m)+' min';var h=Math.floor(m/60),r=Math.round(m%60);if(r===60){h++;r=0}return h+' hr'+(r?' '+r+' min':'')}
+
+/* 5. Page */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function rows(id,list){$(id).replaceChildren.apply($(id),list.map(function(x){var d=el('div');d.append(el('dt','',x[0]),el('dd','',x[1]));return d}))}
+function setting(id,label,note){var i=$(id);$(id+'-o').textContent=label;$(id+'-n').textContent=note;i.setAttribute('aria-valuetext',label);i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%')}
+function render(){
+  var raw=$('msg').value.trim(),o={raw:raw,xs:parse(raw),to:$('to').value.trim(),from:$('from').value.trim(),level:+$('draft').value,rank:+$('rank').value,pa:+$('pa').value,cc:+$('cc').value};
+  var ccn=o.cc===0?'This stays between the two of you.':o.cc<3?'A witness.':o.cc<10?'For visibility.':o.cc<30?'For wider visibility.':o.cc<60?'Some of them do not work here.':'All staff.';
+  setting('draft',DRAFTS[o.level-1][0],DRAFTS[o.level-1][1]);setting('rank',RANKS[o.rank][0],RANKS[o.rank][1]);setting('pa',TONES[o.pa][0],TONES[o.pa][1]);setting('cc',o.cc===60?'Everyone':String(o.cc),ccn);
+  $('m-h').textContent='Draft '+o.level;$('m-s').textContent=o.level===6?'Approved':o.level===1?'Not suitable for sending':'Under review';
+  var rv=$('revise');rv.disabled=o.level===6||!o.xs.length;rv.textContent=o.level===6?'No further revision possible':'Submit for revision';
+  $('h-to').textContent=o.to||'Recipient to be confirmed';
+  var n=names(o),more=o.cc-n.length;$('cc-row').hidden=!o.cc;$('h-cc').textContent=n.join('; ')+(more>0?'; and '+more+' others':'');
+  var ok=o.xs.length>0;['copy','reword','undo'].forEach(function(b){$(b).disabled=!ok});
+  $('recall').hidden=!(recalled&&ok);
+  if(!ok){
+    current=null;$('h-sub').textContent='(no subject)';$('body').replaceChildren(el('p','empty','There is no message at present. This has not always prevented an email.'));
+    rows('stats',[['words in your message','0'],['words in the email','0'],['of your own words remain','None'],['of colleagues’ time to read','0 sec']]);
+    rows('notes',[['Silence','May be taken as agreement.']]);rows('replies',[['Nobody','Yet.']]);rows('log',[['You','Have not written anything. No objections have been received.']]);return;
+  }
+  var ps=compose(o),text=ps.map(function(x){return x.t}).join('\n\n'),sub=subject(o.xs,o);
+  $('h-sub').textContent=sub||'(no subject)';
+  $('body').replaceChildren.apply($('body'),ps.map(function(x){return el('p',x.fine?'fine':'',x.t)}));
+  if(recalled)$('recall').textContent='You have asked to recall this message. '+(o.cc?'All '+(o.cc+1)+' recipients have':(o.to||'The recipient')+' has')+' been notified, and '+(o.cc?'have':'has')+' now read it.';
+  current=(sub?'Subject: '+sub+'\n\n':'')+text;
+  rows('stats',[['words in your message',count(raw)],['words in the email',count(text)],['of your own words remain',(o.level===6?0:surviving(raw,ps.filter(function(x){return !x.fine}).map(function(x){return x.t}).join(' ')))+'%'],['of colleagues’ time to read',dur(count(text)*(o.cc+1)/238)]]);
+  var seen={},notes=o.level===1?[]:MEANING.map(function(m){return[m[0],m[1],text.indexOf(m[0])]}).filter(function(m){return m[2]>=0&&!seen[m[1]]&&(seen[m[1]]=1)}).sort(function(a,b){return a[2]-b[2]});
+  if(notes.length>6)notes=notes.slice(0,5).concat(notes.slice(-1));
+  rows('notes',notes.length?notes.map(function(m){return['“'+(m[0]==='not currently operat'?'Not currently operating':upper(m[0]).replace(/[.,]$/,''))+'”',m[1]]}):[['The whole message','What it says. This is the difficulty.']]);
+  rows('replies',replies(o));rows('log',(o.rank===4?LOGC:LOG).slice(0,o.level).map(function(x,i){return['Draft '+(i+1)+': '+x[0],x[1]]}));
+}
+function say(t){$('status').textContent=t}
+function changed(){recalled=false;say('');render()}
+['msg','to','from','draft','rank','pa','cc'].forEach(function(i){$(i).addEventListener('input',changed)});
+TRIES.forEach(function(t){var b=el('button','',t);b.type='button';b.onclick=function(){$('msg').value=t;changed()};$('tries').append(b)});
+$('revise').onclick=function(){var d=$('draft');if(+d.value<6){d.value=+d.value+1;changed();var l=(+$('rank').value===4?LOGC:LOG)[d.value-1];say('Draft '+d.value+'. '+l[0]+': '+l[1])}};
+$('reword').onclick=function(){seed++;changed();say('Reworded. The position is unchanged.')};
+$('undo').onclick=function(){recalled=true;render();say('Recall requested. Attention has been drawn to the message.')};
+$('copy').onclick=function(){
+  if(!current)return;var done=function(){say('Copied. You are now responsible for it.')},fail=function(){
+    var t=el('textarea');t.value=current;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();$('copy').focus();ok?done():say('The email could not be copied. Please select the text and copy it by hand.')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(current).then(done,fail);else fail();
+};
+render();
+})();
+</script>
+</body>
+</html>
