@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="The 2026 annual report of Bramwell &amp; Bell, a fictional British technology company. Satire: every figure in it is invented.">
+<title>Annual Report 2026 | Bramwell &amp; Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5c665f;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4;--olive:#738800}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--olive);outline-offset:4px}
+
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
+.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+
+.disclosure{background:#dce0d6;border-bottom:1px solid var(--line);font-size:14px;padding:11px 0}
+.hero{padding:80px 0 85px;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:end}
+.hero h1{font-size:clamp(55px,7.6vw,108px);line-height:.94;letter-spacing:-.075em;margin:24px 0 28px}
+.hero p{max-width:510px;font-size:19px;color:#47514b;margin:0}
+.hero-panel{background:var(--lime);padding:30px;min-height:355px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1deg);box-shadow:10px 12px 0 #d4d5c9}
+.hero-panel .number{font-size:clamp(90px,12vw,165px);line-height:1;letter-spacing:-.1em;font-weight:900}.hero-panel .number span{font-size:.38em;letter-spacing:-.04em;margin-left:.15em}
+.hero-panel p{color:var(--ink);font-size:16px;max-width:300px}
+.ticker{background:var(--ink);color:#f6f6f1;padding:18px 0}.ticker .wrap{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;font-size:12px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}.ticker b{color:var(--lime)}
+
+.contents{padding:60px 0 0}.contents ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
+.contents li{border-top:1px solid var(--line)}.contents a{display:flex;gap:18px;padding:13px 0;text-decoration:none;font-weight:bold;font-size:17px;letter-spacing:-.02em}.contents a:hover{text-decoration:underline}.contents span{color:var(--muted);font-weight:normal;min-width:24px}
+
+section{padding:95px 0}.tint{background:#dce0d6}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:20px 50px;margin-bottom:34px}
+h2{font-size:clamp(40px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:15px 0 0}.section-top p{max-width:360px;color:var(--muted);margin:0}
+.statement{display:grid;grid-template-columns:300px 1fr;gap:70px;align-items:start}
+.signatory img{display:block;width:100%;aspect-ratio:4/4.3;object-fit:cover;background:#d6dbd1;margin-bottom:16px}
+.signatory strong{display:block;font-size:25px;letter-spacing:-.05em;line-height:1.1;margin-bottom:7px}.signatory span{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em;color:#4b574e}
+.prose{max-width:680px;font-size:18px;line-height:1.62}.prose h2{margin-bottom:30px}.prose p{margin:0 0 1.1em}.prose .lead{font-size:24px;font-weight:bold;letter-spacing:-.02em;line-height:1.4}
+.pull{border-left:4px solid var(--ink);padding-left:26px;margin:1.5em 0;font-size:26px;font-weight:bold;letter-spacing:-.03em;line-height:1.25}
+
+.figure{margin:0;border:1px solid var(--ink);background:var(--card);padding:28px}.figure+.figure{margin-top:16px}
+.figure figcaption{margin-bottom:26px}.figure h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.05em;line-height:1.1;margin:10px 0 6px}.figure figcaption p{margin:0;color:var(--muted);max-width:640px}
+.bars{position:relative}.bar-row{display:grid;grid-template-columns:190px 1fr 64px;grid-template-areas:"name track value";gap:0 20px;align-items:center;padding:12px 0}
+.bar-name{grid-area:name;font-weight:bold;line-height:1.25}.bar-name small{display:block;font-weight:normal;color:var(--muted);font-size:13px}.bar-value{grid-area:value;font-size:22px;letter-spacing:-.04em;text-align:right}
+.track{grid-area:track;height:22px;position:relative}.fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0}
+.track:after{content:"";position:absolute;top:-23px;bottom:-23px;left:78.57%;border-left:2px dashed var(--olive)}
+.bar-row:first-of-type .track:after{top:-6px}.bar-row:last-of-type .track:after{bottom:-6px}
+.target{display:grid;grid-template-columns:190px 1fr 64px;gap:20px;font-size:13px;font-weight:bold}.target span{grid-column:2;padding-left:78.57%;white-space:nowrap}.target b{display:inline-block;transform:translateX(-50%)}
+.note{font-size:14px;color:var(--muted);margin:20px 0 0;max-width:760px}
+.split{display:flex;gap:2px;height:28px}.seg{flex-basis:0;border-radius:4px;color:#fff;font-size:13px;font-weight:bold;line-height:28px;padding-left:9px;min-width:0}.seg.c,.seg.e{color:var(--ink)}
+.a{background:#1b211f}.b{background:#4d5a53}.c{background:#8f9b92}.e{background:#c3cbc1}.f{background:#a9cf00}.seg.f{padding:0}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;margin:18px 0 0;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+details{margin-top:22px;border-top:1px solid currentColor;padding-top:12px;font-size:14px}summary{cursor:pointer;font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+
+.dark{background:var(--ink);color:#f6f6f1}.dark.figure figcaption p,.dark .note{color:#b9c2b7}
+.plot{position:relative;height:320px;margin:10px 125px 52px 34px}.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.grid{position:absolute;left:0;right:0;border-top:1px solid #414b45}.grid span{position:absolute;right:100%;margin-right:9px;top:-10px;font-size:12px;color:#b9c2b7;font-variant-numeric:tabular-nums}
+.hits{position:absolute;inset:0;display:flex}.hit{flex:1;position:relative}.hit span{position:absolute;top:100%;left:0;right:0;text-align:center;margin-top:9px;font-size:12px;color:#b9c2b7}.hit span b{font-weight:normal}
+.hit i{position:absolute;left:50%;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink);opacity:0;z-index:1}.hit i.d{background:#fff}
+.hit:hover i,.hit:focus i,.hit:last-child i{opacity:1}.hit:hover:before,.hit:focus:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #7d8a80}
+.end{position:absolute;left:100%;margin-left:-2px;font-size:13px;line-height:1.2;transform:translateY(50%);white-space:nowrap}.end strong{display:block;font-size:20px;letter-spacing:-.03em}
+.tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:9px 12px;font-size:13px;line-height:1.4;max-width:220px}.tip strong{display:block}.tip[hidden]{display:none}
+
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid currentColor}tbody th{font-weight:normal}
+.num td,.num thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.num td:last-child,.num th:last-child{padding-right:0}
+.accounts .total>*{font-weight:bold;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.accounts .result>*{background:var(--lime);font-weight:bold;border-bottom:4px double var(--ink);padding-left:12px;padding-right:12px!important}
+.accounts td:last-child{color:var(--muted)}details table{max-width:480px;margin-top:10px}details th,details td{padding:7px 12px 7px 0}.dark details th,.dark details td{border-color:#414b45}
+sup{line-height:0}
+.accounts-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:start}.notes h3{margin:0 0 14px;font-size:24px;letter-spacing:-.04em}.notes ol{margin:0;padding-left:1.3em;font-size:15px}.notes li{margin-bottom:.9em}
+.risk strong{letter-spacing:-.02em;font-size:18px}.risk td{color:#47514b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--ink);background:var(--card);padding:25px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.card.lime{background:var(--lime)}.card h3{font-size:clamp(26px,2.7vw,36px);letter-spacing:-.06em;line-height:1.04;margin:0 0 12px}.card p{margin:0;color:#455047}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;margin:34px 0 0}.stat{border-top:1px solid #a6afa4;padding:16px 0}.stat strong{display:block;font-size:44px;letter-spacing:-.06em;line-height:1.1}.stat span{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:#4b574e}
+.agm{background:var(--lime);padding:70px 0}.agm-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.agm ol{margin:0;padding:28px 28px 28px 52px;border:3px solid var(--ink);font-weight:bold;font-size:18px}.agm li+li{margin-top:9px}.agm p{max-width:480px}
+.back{display:inline-block;margin-top:18px;padding:14px 22px;border:1px solid var(--ink);font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.back:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px}.footer-bottom{display:flex;justify-content:space-between;gap:15px 40px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}
+
+@media(max-width:800px){
+.navlinks a:not(.contact){display:none}.hero,.statement,.accounts-grid,.agm-grid,.cards{grid-template-columns:1fr}.hero{padding:55px 0 60px;gap:40px}.hero-panel{min-height:250px}
+section{padding:65px 0}.section-top{display:block}.section-top p{margin-top:20px}.statement{gap:32px}.accounts-grid{gap:45px}.card{min-height:0}.agm-grid{gap:35px}
+.signatory{display:grid;grid-template-columns:96px 1fr;column-gap:18px;align-content:center}.signatory img{grid-row:1/3;margin:0}.signatory strong{align-self:end}
+.bar-row{grid-template-columns:1fr auto;grid-template-areas:"name value" "track track";gap:8px 12px}.track:after,.bar-row:last-of-type .track:after{top:-5px;bottom:-5px}.target{grid-template-columns:1fr}.target span{grid-column:1}
+.risk thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.risk table,.risk tbody,.risk tr,.risk th,.risk td{display:block}.risk tr{border-bottom:1px solid #a6afa4;padding:16px 0}.risk th,.risk td{border:0;padding:3px 0}.risk td:before{content:attr(data-label) ": ";font-weight:bold;color:var(--ink)}
+}
+@media(max-width:520px){
+.wrap{padding:0 18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}.contents ol{grid-template-columns:1fr}.figure{padding:20px 16px}.prose{font-size:17px}.prose .lead{font-size:20px}.pull{font-size:22px}
+.plot{height:260px;margin-right:72px;margin-left:28px}.hit span b{display:none}.end{font-size:12px}.stats{gap:0 14px}.stat strong{font-size:32px}.stat span{font-size:13px}
+.accounts th,.accounts td{font-size:14px;padding-right:8px}.seg{padding-left:6px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header{position:static}.navlinks,.back,.contents,details{display:none}section{padding:30px 0}.figure,.card,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../" aria-label="Bramwell and Bell home">BRAMWELL <span>&amp;</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../#products">Our software</a><a href="../#insights">Insights</a><a href="../#team">Our people</a><a href="../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<div class="disclosure"><div class="wrap"><strong>This report is satire.</strong> Bramwell &amp; Bell is a fictional company and every figure on this page is invented.</div></div>
+<main>
+<div class="wrap"><div class="hero"><div><div class="eyebrow">Annual report · Year ended 31 December 2026</div><h1>A year.<br>Properly reported.</h1><p>Our first annual report. It was approved on 24 December 2026. The final week of the year was approved in advance.</p></div><aside class="hero-panel" aria-label="Overall performance"><div class="eyebrow">Overall performance</div><div class="number">111<span>%</span></div><p>Against a target of 110%. The additional 1% was not planned and is being looked into.</p></aside></div></div>
+<div class="ticker"><div class="wrap"><span>Meetings held: <b>512</b></span><span>Decisions reached: <b>9</b></span><span>Revenue: <b>under review</b></span><span>Outlook: <b>confident</b></span></div></div>
+
+<nav class="contents" aria-labelledby="contents-title"><div class="wrap"><div class="eyebrow" id="contents-title">Contents</div><ol>
+<li><a href="#chief-executive"><span>01</span>Chief Executive's statement</a></li>
+<li><a href="#performance"><span>02</span>Performance against target</a></li>
+<li><a href="#operations"><span>03</span>Operating review</a></li>
+<li><a href="#technology"><span>04</span>Technology review</a></li>
+<li><a href="#people"><span>05</span>People &amp; culture</a></li>
+<li><a href="#financials"><span>06</span>Financial statements</a></li>
+<li><a href="#risks"><span>07</span>Principal risks</a></li>
+<li><a href="#outlook"><span>08</span>Outlook and general meeting</a></li>
+</ol></div></nav>
+
+<section id="chief-executive"><div class="wrap statement"><div class="signatory"><img src="../assets/graham.webp" alt="Portrait of Graham P. Scale"><strong>Graham P. Scale</strong><span>Founder &amp; Chief Executive Officer</span></div><div class="prose">
+<div class="eyebrow">01 / Chief Executive's statement</div><h2>We said 110%.<br>We meant it.</h2>
+<p class="lead">When I founded this company, I was told that most start-ups fail in their first year. I am pleased to report that we did not have time.</p>
+<p>2026 was a year of delivery. We delivered a strategy. We delivered a revised strategy. In the autumn we delivered a document explaining the relationship between the two, and I would encourage colleagues who have not yet acknowledged receipt to do so.</p>
+<p>We set ourselves a target of 110% and achieved 111%. People ask how a company with no products on sale can perform at that level. The answer is focus. A product can distract a business from how well it is being run.</p>
+<p class="pull">Artificial intelligence is changing everything. I have asked for a list.</p>
+<p>I should like to thank Helen, Daniel and Sophie for their commitment, much of which was visible. I should also like to thank my calendar, which has been full since March and has never once complained.</p>
+<p>We end the year as we began it: aligned, optimistic and in Meeting Room 1.</p>
+</div></div></section>
+
+<section id="performance" class="tint"><div class="wrap"><div class="section-top"><div><div class="eyebrow">02 / Performance against target</div><h2>Everyone gave 110%.<br>Except Technology.</h2></div><p>Each function assessed its own performance. The results were then averaged, to remove any subjectivity.</p></div>
+<figure class="figure"><figcaption><div class="eyebrow">Figure 1</div><h3>Three of four functions met the target</h3><p>Performance by function, 2026. Self-assessed.</p></figcaption>
+<div class="target"><span><b>Target 110%</b></span></div>
+<div class="bars">
+<div class="bar-row"><span class="bar-name">Leadership<small>Graham P. Scale</small></span><strong class="bar-value">120%</strong><div class="track"><div class="fill" style="width:85.71%"></div></div></div>
+<div class="bar-row"><span class="bar-name">People &amp; Culture<small>Sophie Bennett</small></span><strong class="bar-value">114%</strong><div class="track"><div class="fill" style="width:81.43%"></div></div></div>
+<div class="bar-row"><span class="bar-name">Operations<small>Helen Cartwright</small></span><strong class="bar-value">110%</strong><div class="track"><div class="fill" style="width:78.57%"></div></div></div>
+<div class="bar-row"><span class="bar-name">Technology<small>Daniel Mercer</small></span><strong class="bar-value">100%</strong><div class="track"><div class="fill" style="width:71.43%"></div></div></div>
+</div><p class="note">Technology reported 100% and described this as “all of it”. The function has been placed on an improvement plan.</p></figure>
+<figure class="figure"><figcaption><div class="eyebrow">Figure 2</div><h3>96% of working time was fully managed</h3><p>How working time was spent, 2026. The remaining 4% was progress.</p></figcaption>
+<div class="split"><div class="seg a" style="flex-grow:46" tabindex="0" role="img" aria-label="Meetings: 46%" data-tip="Meetings|46% of working time">46%</div><div class="seg b" style="flex-grow:21" tabindex="0" role="img" aria-label="Preparing for meetings: 21%" data-tip="Preparing for meetings|21% of working time">21%</div><div class="seg c" style="flex-grow:18" tabindex="0" role="img" aria-label="Following up on meetings: 18%" data-tip="Following up on meetings|18% of working time">18%</div><div class="seg e" style="flex-grow:11" tabindex="0" role="img" aria-label="Reporting progress: 11%" data-tip="Reporting progress|11% of working time">11%</div><div class="seg f" style="flex-grow:4" tabindex="0" role="img" aria-label="Progress: 4%" data-tip="Progress|4% of working time"></div></div><ul class="legend"><li><i class="a"></i>Meetings</li><li><i class="b"></i>Preparing for meetings</li><li><i class="c"></i>Following up on meetings</li><li><i class="e"></i>Reporting progress</li><li><i class="f"></i>Progress (4%)</li></ul>
+<details><summary>View as a table</summary><table class="num"><thead><tr><th scope="col">Activity</th><th scope="col">Share of time</th></tr></thead><tbody><tr><th scope="row">Meetings</th><td>46%</td></tr><tr><th scope="row">Preparing for meetings</th><td>21%</td></tr><tr><th scope="row">Following up on meetings</th><td>18%</td></tr><tr><th scope="row">Reporting progress</th><td>11%</td></tr><tr><th scope="row">Progress</th><td>4%</td></tr></tbody></table></details></figure>
+</div></section>
+
+<section id="operations"><div class="wrap"><div class="statement"><div class="signatory"><img src="../assets/helen.webp" alt="Portrait of Helen Cartwright"><strong>Helen Cartwright</strong><span>Chief Operating Officer</span></div><div class="prose">
+<div class="eyebrow">03 / Operating review</div><h2>On the matter of the additional 1%.</h2>
+<p class="lead">The target was 110%. Operations achieved 110%. I would like to draw attention to how that was done, which was by stopping.</p>
+<p>The company as a whole achieved 111%. I recognise that this has been received as good news. It is also a variance. Nobody requested the additional 1%, no form was raised for it, and at the time of writing nobody has been able to tell me where it is being kept.</p>
+<p>A review has been opened. Its terms of reference are at version 14.</p>
+<p>Elsewhere, meeting volumes grew in every month except August, when the leadership team, other than Daniel, was on annual leave. Decisions also peaked in August. We have found no connection and have stopped looking.</p>
+</div></div>
+<figure class="figure dark" style="margin-top:50px"><figcaption><div class="eyebrow">Figure 3</div><h3>Meetings rose to 125 a month. Decisions remained under control.</h3><p>Meetings held and decisions reached, by month, 2026. December includes meetings already in the diary.</p></figcaption>
+<div class="plot"><div class="grid" style="bottom:0.0%"><span>0</span></div><div class="grid" style="bottom:35.7%"><span>50</span></div><div class="grid" style="bottom:71.4%"><span>100</span></div><svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path stroke="#d8ff36" d="M50.0 291.4 L150.0 280.7 L250.0 270.0 L350.0 259.3 L450.0 244.3 L550.0 233.6 L650.0 218.6 L750.0 252.9 L850.0 177.9 L950.0 147.9 L1050.0 94.3 L1150.0 32.1"/><path stroke="#fff" d="M50.0 295.7 L150.0 297.9 L250.0 297.9 L350.0 300.0 L450.0 297.9 L550.0 300.0 L650.0 300.0 L750.0 293.6 L850.0 300.0 L950.0 300.0 L1050.0 297.9 L1150.0 300.0"/></svg>
+<div class="hits">
+<div class="hit" tabindex="0" role="img" aria-label="January: 4 meetings, 2 decisions" data-tip="January|4 meetings|2 decisions"><i style="bottom:2.9%"></i><i class="d" style="bottom:1.4%"></i><span>J<b>an</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="February: 9 meetings, 1 decision" data-tip="February|9 meetings|1 decision"><i style="bottom:6.4%"></i><i class="d" style="bottom:0.7%"></i><span>F<b>eb</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="March: 14 meetings, 1 decision" data-tip="March|14 meetings|1 decision"><i style="bottom:10.0%"></i><i class="d" style="bottom:0.7%"></i><span>M<b>ar</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="April: 19 meetings, no decisions" data-tip="April|19 meetings|No decisions"><i style="bottom:13.6%"></i><i class="d" style="bottom:0.0%"></i><span>A<b>pr</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="May: 26 meetings, 1 decision" data-tip="May|26 meetings|1 decision"><i style="bottom:18.6%"></i><i class="d" style="bottom:0.7%"></i><span>M<b>ay</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="June: 31 meetings, no decisions" data-tip="June|31 meetings|No decisions"><i style="bottom:22.1%"></i><i class="d" style="bottom:0.0%"></i><span>J<b>un</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="July: 38 meetings, no decisions" data-tip="July|38 meetings|No decisions"><i style="bottom:27.1%"></i><i class="d" style="bottom:0.0%"></i><span>J<b>ul</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="August: 22 meetings, 3 decisions" data-tip="August|22 meetings|3 decisions"><i style="bottom:15.7%"></i><i class="d" style="bottom:2.1%"></i><span>A<b>ug</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="September: 57 meetings, no decisions" data-tip="September|57 meetings|No decisions"><i style="bottom:40.7%"></i><i class="d" style="bottom:0.0%"></i><span>S<b>ep</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="October: 71 meetings, no decisions" data-tip="October|71 meetings|No decisions"><i style="bottom:50.7%"></i><i class="d" style="bottom:0.0%"></i><span>O<b>ct</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="November: 96 meetings, 1 decision" data-tip="November|96 meetings|1 decision"><i style="bottom:68.6%"></i><i class="d" style="bottom:0.7%"></i><span>N<b>ov</b></span></div>
+<div class="hit" tabindex="0" role="img" aria-label="December: 125 meetings, no decisions" data-tip="December|125 meetings|No decisions"><i style="bottom:89.3%"></i><i class="d" style="bottom:0.0%"></i><span>D<b>ec</b></span></div>
+</div><div class="end" style="bottom:89.3%"><strong>125</strong>Meetings</div><div class="end" style="bottom:0"><strong>0</strong>Decisions</div></div>
+<details><summary>View as a table</summary><table class="num"><thead><tr><th scope="col">Month</th><th scope="col">Meetings</th><th scope="col">Decisions</th></tr></thead><tbody><tr><th scope="row">January</th><td>4</td><td>2</td></tr><tr><th scope="row">February</th><td>9</td><td>1</td></tr><tr><th scope="row">March</th><td>14</td><td>1</td></tr><tr><th scope="row">April</th><td>19</td><td>0</td></tr><tr><th scope="row">May</th><td>26</td><td>1</td></tr><tr><th scope="row">June</th><td>31</td><td>0</td></tr><tr><th scope="row">July</th><td>38</td><td>0</td></tr><tr><th scope="row">August</th><td>22</td><td>3</td></tr><tr><th scope="row">September</th><td>57</td><td>0</td></tr><tr><th scope="row">October</th><td>71</td><td>0</td></tr><tr><th scope="row">November</th><td>96</td><td>1</td></tr><tr><th scope="row">December</th><td>125</td><td>0</td></tr><tr><th scope="row"><strong>Total</strong></th><td><strong>512</strong></td><td><strong>9</strong></td></tr></tbody></table></details></figure>
+</div></section>
+
+<section id="technology" class="tint"><div class="wrap statement"><div class="signatory"><img src="../assets/daniel.webp" alt="Portrait of Daniel Mercer"><strong>Daniel Mercer</strong><span>Chief Technology Officer</span></div><div class="prose">
+<div class="eyebrow">04 / Technology review</div><h2>100% is the most there is.</h2>
+<p class="lead">I was asked to explain why Technology missed its target. Technology did everything it was asked to do. That is 100%. There isn't any more of it.</p>
+<p>I raised this in January, in March, and at a workshop in June called Beyond Capacity. I was thanked for my energy.</p>
+<p>We did build things this year. In May I demonstrated a prototype to the leadership team. It read a set of minutes, identified the actions and completed them. The room was quiet for some time. I was then asked whether it could be made to wait.</p>
+<p>It can now be made to wait. That took from June to November.</p>
+<p>My priorities for 2027 are to release some software and to finish a sentence at steering group. I have been told that both are ambitious.</p>
+</div></div></section>
+
+<section id="people"><div class="wrap statement"><div class="signatory"><img src="../assets/sophie.webp" alt="Portrait of Sophie Bennett"><strong>Sophie Bennett</strong><span>Head of People &amp; Culture</span></div><div class="prose">
+<div class="eyebrow">05 / People &amp; culture</div><h2>Engagement has never been more compulsory.</h2>
+<p class="lead">Our annual engagement survey achieved a 100% response rate. I am so proud of that. The doors were reopened shortly afterwards.</p>
+<p>Colleagues told us they value flexibility, trust and fewer surveys. We have listened, and we will be running a short survey in the new year to understand what they meant by the third one.</p>
+<p>Recognition remains at the heart of our culture. Employee of the Month was awarded twelve times in 2026. Graham won nine. The judging panel, which is Graham, said the standard was exceptionally high.</p>
+<p>We also launched Wellbeing Wednesday, which takes place on Thursdays owing to a clash.</p>
+<div class="stats"><div class="stat"><strong>100%</strong><span>Survey response rate</span></div><div class="stat"><strong>9 of 12</strong><span>Monthly awards won by the Chief Executive</span></div><div class="stat"><strong>1</strong><span>Anonymous comment, since attributed</span></div></div>
+</div></div></section>
+
+<section id="financials" class="tint"><div class="wrap"><div class="section-top"><div><div class="eyebrow">06 / Financial statements</div><h2>A profit,<br>once adjusted.</h2></div><p>These accounts are invented. They describe a fictional company and are not a statutory filing.</p></div>
+<div class="accounts-grid"><table class="num accounts"><thead><tr><th scope="col">Year ended 31 December</th><th scope="col">2026 (£)</th><th scope="col">2025 (£) <sup>4</sup></th></tr></thead><tbody>
+<tr class="total"><th scope="row">Revenue <sup>1</sup></th><td>0</td><td>n/a</td></tr>
+<tr><th scope="row">Meeting room hire</th><td>(4,180)</td><td>n/a</td></tr>
+<tr><th scope="row">Biscuits</th><td>(1,946)</td><td>n/a</td></tr>
+<tr><th scope="row">Lanyards</th><td>(1,310)</td><td>n/a</td></tr>
+<tr><th scope="row">Laminating</th><td>(874)</td><td>n/a</td></tr>
+<tr><th scope="row">Contingency for further biscuits</th><td>(400)</td><td>n/a</td></tr>
+<tr><th scope="row">Artificial intelligence <sup>2</sup></th><td>(38)</td><td>n/a</td></tr>
+<tr class="total"><th scope="row">Operating loss</th><td>(8,748)</td><td>n/a</td></tr>
+<tr><th scope="row">Goodwill, generated internally <sup>3</sup></th><td>9,623</td><td>n/a</td></tr>
+<tr class="result"><th scope="row">Managed profit</th><td>875</td><td>n/a</td></tr>
+</tbody></table>
+<div class="notes"><h3>Notes to the accounts</h3><ol>
+<li>Revenue is recognised when it has been approved. None was submitted for approval in the period.</li>
+<li>Artificial intelligence is the company's core business. The cost was met by Daniel and is awaiting a receipt.</li>
+<li>Goodwill was valued by the Chief Executive at 110% of whatever the costs came to.</li>
+<li>The company did not exist in 2025. Growth on the prior year is therefore considered strong.</li>
+</ol><h3 style="margin-top:32px">Directors' responsibilities</h3><p style="margin:0;font-size:15px">The directors are responsible. They have asked for this to be kept general.</p>
+<h3 style="margin-top:32px">Independent review</h3><p style="margin:0;font-size:15px">Conducted internally by Helen Cartwright, who found the report to be accurate and its margins to be inconsistent.</p></div></div></div></section>
+
+<section id="risks"><div class="wrap"><div class="section-top"><div><div class="eyebrow">07 / Principal risks</div><h2>Risks we have<br>chosen to notice.</h2></div><p>The risk register is reviewed monthly. The review is itself on the register.</p></div>
+<div class="risk"><table><thead><tr><th scope="col">Risk</th><th scope="col">Likelihood</th><th scope="col">Mitigation</th><th scope="col">Owner</th></tr></thead><tbody>
+<tr><th scope="row"><strong>A decision is made without a meeting</strong></th><td data-label="Likelihood">Low</td><td data-label="Mitigation">A meeting is held afterwards to make it again.</td><td data-label="Owner">Graham</td></tr>
+<tr><th scope="row"><strong>A meeting finishes early</strong></th><td data-label="Likelihood">Very low</td><td data-label="Mitigation">Any other business.</td><td data-label="Owner">Graham</td></tr>
+<tr><th scope="row"><strong>AI completes a task before it is assigned</strong></th><td data-label="Likelihood">Has occurred</td><td data-label="Mitigation">The software now waits.</td><td data-label="Owner">Daniel, reluctantly</td></tr>
+<tr><th scope="row"><strong>Two versions of one document</strong></th><td data-label="Likelihood">Unthinkable</td><td data-label="Mitigation">See the guidance, v6. Disregard the guidance, v6 (final).</td><td data-label="Owner">Helen</td></tr>
+<tr><th scope="row"><strong>Morale improves without intervention</strong></th><td data-label="Likelihood">Medium</td><td data-label="Mitigation">Intervention.</td><td data-label="Owner">Sophie</td></tr>
+<tr><th scope="row"><strong>Daniel takes annual leave</strong></th><td data-label="Likelihood">Requested</td><td data-label="Mitigation">Pending since April.</td><td data-label="Owner">Helen</td></tr>
+</tbody></table></div></div></section>
+
+<section id="outlook" class="tint"><div class="wrap"><div class="section-top"><div><div class="eyebrow">08 / Outlook</div><h2>2027 is already<br>in the diary.</h2></div><p>The target for 2027 will remain at 110%. Raising it would imply there had been room for improvement.</p></div>
+<div class="cards"><article class="card lime"><div class="eyebrow">Priority one</div><div><h3>Launch.</h3><p>We will bring software to market, subject to the market's availability.</p></div></article><article class="card"><div class="eyebrow">Priority two</div><div><h3>Locate the 1%.</h3><p>The review is expected to report in the spring, or to explain in the spring why it has not.</p></div></article><article class="card"><div class="eyebrow">Priority three</div><div><h3>Fewer meetings.</h3><p>A working group has been formed. It meets twice a week.</p></div></article></div></div></section>
+
+<div class="agm"><div class="wrap agm-grid"><div><div class="eyebrow">Notice of annual general meeting</div><h2>The room<br>is booked.</h2><p>The annual general meeting will be held in January. A pre-meeting will be held the week before to agree what will be said. Attendance is limited to people who already know where it is.</p><a class="back" href="../">← Back to Bramwell &amp; Bell</a></div><ol><li>Apologies for absence, which will not be accepted</li><li>Minutes of the pre-meeting</li><li>To receive this report</li><li>To thank Graham</li><li>Technology (if time allows)</li><li>Any other business</li><li>Date of the next meeting, which is now</li></ol></div></div>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell &amp; Bell. All strategic rights reserved.</span><span>Bramwell &amp; Bell and its leadership team are fictional. This report is a work of satire and all of its figures are invented.</span></div></div></footer>
+<div class="tip" hidden></div>
+<script>
+(function(){
+  var tip=document.querySelector('.tip');
+  function show(e){
+    var el=e.currentTarget,box=el.getBoundingClientRect();
+    tip.textContent='';
+    el.dataset.tip.split('|').forEach(function(line,i){var n=document.createElement(i?'div':'strong');n.textContent=line;tip.appendChild(n)});
+    tip.hidden=false;
+    var x=e.type==='focus'?box.left+box.width/2:e.clientX,y=e.type==='focus'?box.top+20:e.clientY;
+    tip.style.left=Math.max(8,Math.min(x+14,document.documentElement.clientWidth-tip.offsetWidth-8))+'px';
+    tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px';
+  }
+  function hide(){tip.hidden=true}
+  document.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('pointermove',show);el.addEventListener('focus',show);
+    el.addEventListener('pointerleave',hide);el.addEventListener('blur',hide);
+  });
+  window.addEventListener('scroll',function(){
+    var el=document.querySelector('[data-tip]:focus-visible');
+    if(el)show({type:'focus',currentTarget:el});else hide();
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
