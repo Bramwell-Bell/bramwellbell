@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efe8">
+<meta name="description" content="Cover Sheet writes your organisation a responsible AI policy, with numbered clauses, version control and a review committee. A parody product by Bramwell &amp; Bell.">
+<meta property="og:title" content="Cover Sheet | Bramwell &amp; Bell">
+<meta property="og:description" content="Responsible AI, on paper. Answer seven questions and receive a policy. The committee is included.">
+<meta property="og:type" content="website">
+<title>Cover Sheet: AI policy software | Bramwell & Bell</title>
+<style>
+:root{--ink:#1b211f;--muted:#5d6761;--paper:#f1efe8;--card:#f7f6f0;--lime:#d8ff36;--line:#c9cdc4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}.wrap{max-width:1180px;margin:auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:900;letter-spacing:-.06em;text-decoration:none;white-space:nowrap}.brand span{font-weight:400;color:#6b756f}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}.navlinks a{text-decoration:none}.navlinks a:hover,.navlinks a:focus{text-decoration:underline}.contact{background:var(--ink);color:#fff;padding:11px 16px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #738800;outline-offset:4px}
+.btn{display:inline-block;padding:14px 22px;border:1px solid var(--ink);background:none;font-weight:800;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.btn.primary{background:var(--ink);color:#fff}.btn:hover:not(:disabled){background:var(--lime);color:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding-top:80px;padding-bottom:90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.hero h1{font-size:clamp(50px,6.6vw,96px);line-height:.94;letter-spacing:-.075em;margin:24px 0 28px}.hero p{max-width:470px;font-size:19px;color:#47514b;margin:0 0 1em}.hero .small{font-size:14px;color:var(--muted)}
+form{background:var(--lime);padding:30px;box-shadow:10px 12px 0 #d4d5c9}form h2{font-size:32px;letter-spacing:-.05em;line-height:1.05;margin:10px 0 22px}.field{margin-bottom:17px}.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}.field input,.field select{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--ink);border-radius:0;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:11px;align-items:flex-start;margin:4px 0 22px;font-size:15px}.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink);flex:none}form .btn{width:100%}form .btn:hover:not(:disabled){background:#fff}.hero form p{font-size:13px;margin:5px 0 0;color:var(--ink)}
+.results{background:#dce0d6;padding:85px 0 95px}.results h2,.plain h2{font-size:clamp(38px,5vw,70px);letter-spacing:-.065em;line-height:1;margin:15px 0 18px}.results h2:focus{outline:none}.lede{max-width:680px;font-size:18px;margin:0 0 38px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;align-items:start}.side{grid-column:2;grid-row:1;position:sticky;top:98px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:1px solid var(--ink);padding:22px}.state{font-size:26px;font-weight:900;letter-spacing:-.05em;line-height:1.1;margin:6px 0 14px}
+.stats{margin:0 0 16px}.stats div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:7px 0;font-size:14px}.stats dd{margin:0;font-weight:bold;white-space:nowrap}.comment{border-top:3px solid var(--ink);padding-top:14px;margin:0 0 16px}.comment p{margin:0 0 12px;font-size:15px}.who{display:flex;align-items:center;gap:11px;font-size:13px;line-height:1.35}.who img{width:42px;height:42px;object-fit:cover}.side .btn{width:100%;margin-top:8px;padding:12px 14px}.side .check{margin:14px 0 0;font-size:14px}.status{font-size:14px;font-weight:bold;margin:10px 0 0}.status:empty{margin:0}
+.doc{grid-column:1;grid-row:1;background:#fff;border:1px solid #9ea89d;overflow-wrap:anywhere;font-size:15px}.pad{padding:44px 52px 54px}.satire{background:var(--ink);color:#fff;padding:12px 52px;font-size:13px;font-weight:bold}.satire strong{color:var(--lime);letter-spacing:.12em}
+.cover{min-height:640px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;border-bottom:12px solid #dce0d6}.cover h3{font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-.065em;margin:16px 0}.cover p{margin:0 0 10px}.cover .org{font-size:22px;font-weight:bold}
+.doc h3.title{font-size:36px;letter-spacing:-.055em;line-height:1.05;margin:10px 0 24px}.doc h4{font-size:21px;letter-spacing:-.035em;margin:0;line-height:1.2}.sec{margin-top:36px}.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:7px;margin-bottom:12px}.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:#4b564e;white-space:nowrap}
+.clause{display:grid;grid-template-columns:44px 1fr;gap:10px;margin:0 0 11px}.clause b{font-variant-numeric:tabular-nums}.clause.new{background:#f1ffc0;outline:5px solid #f1ffc0}.doc ins{text-decoration:underline;text-underline-offset:3px;background:#f1ffc0}.doc del{color:#8f3027;margin-right:.3em}.clean del{display:none}.clean ins,.clean .clause.new{background:none;text-decoration:none;outline:0}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:4px 0 16px}th,td{border:1px solid #a6afa4;padding:8px 10px;vertical-align:top}thead th,.meta th{background:#eef0ea}caption{text-align:left;font-weight:bold;padding-bottom:7px}.meta th{width:34%}.doc th{overflow-wrap:normal}.flow{margin:0;padding-left:24px}.flow li{margin-bottom:9px;padding-left:6px}.slip{border:1px dashed var(--ink);padding:18px;margin-top:12px}.slip p{margin:0 0 14px}.end{margin:40px 0 0;font-weight:bold;border-top:1px solid var(--ink);padding-top:14px}
+.plain{padding:90px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:35px}.steps div{border-top:1px solid var(--ink);padding-top:18px}.steps h3{font-size:27px;letter-spacing:-.05em;line-height:1.1;margin:0 0 10px}.steps p{margin:0;color:#47514b}
+.voices{background:var(--ink);color:#f1efe8;padding:75px 0}.voices .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end}.voices blockquote{margin:0}.voices p{font-size:clamp(25px,3.3vw,42px);font-weight:bold;letter-spacing:-.045em;line-height:1.15;margin:0 0 22px}.voices blockquote+blockquote p{font-size:22px;letter-spacing:-.03em;line-height:1.3}.voices footer{display:flex;align-items:center;gap:14px;font-size:14px;color:#c5ccc2}.voices img{width:52px;height:52px;object-fit:cover}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}.faq dl{margin:0}.faq dt{font-weight:bold;font-size:20px;letter-spacing:-.03em;border-top:1px solid #a6afa4;padding-top:18px}.faq dd{margin:7px 0 22px;color:#47514b}
+body>footer{background:var(--ink);color:#f1efe8;padding:40px 0 25px;border-top:1px solid #515b54}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#b9c2b7}.footer-bottom span:last-child{max-width:720px}.watermark{display:none}
+@media(max-width:940px){.desk{grid-template-columns:minmax(0,1fr)}.side,.doc{grid-column:1;grid-row:auto}.side{position:static;max-height:none}}
+@media(max-width:800px){.navlinks{gap:14px}.navlinks a:not(.contact){display:none}.hero,.steps,.voices .wrap,.faq{grid-template-columns:1fr}.hero{padding-top:55px;padding-bottom:65px;gap:35px}.results,.plain{padding:60px 0}.steps{gap:28px}.faq{gap:20px}.pad{padding:28px 24px 36px}.satire{padding:12px 24px}.cover{min-height:480px}}
+@media(max-width:430px){.wrap{padding-left:18px;padding-right:18px}.brand{font-size:18px}.navlinks .contact{font-size:11px;padding:10px}form{padding:22px 18px}.row{grid-template-columns:1fr;gap:0}.pad{padding:24px 16px 32px}.satire{padding:12px 16px}.clause{grid-template-columns:38px 1fr;gap:6px}.sec-head{flex-direction:column-reverse;gap:4px}th,td{padding:7px 6px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:20mm 17mm;@top-center{content:"SATIRE. This is not a real policy.";font:bold 9pt Arial,sans-serif}@bottom-left{content:"Parody document from Bramwell & Bell, a fictional company";font:8pt Arial,sans-serif}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,sans-serif}}
+@media print{body.has-policy{background:#fff}.has-policy>header,.has-policy>footer,.has-policy main>:not(.results),.has-policy .results .intro,.has-policy .side{display:none!important}.has-policy .results{padding:0;background:none}.has-policy .results .wrap{padding:0;max-width:none}.has-policy .desk{display:block}.has-policy .doc{border:0;font-size:10.5pt;line-height:1.45}.has-policy .pad{padding:0}.has-policy .satire{background:none;color:#000;border:2px solid #000;padding:8px 12px;margin-bottom:22px}.has-policy .satire strong{color:#000}.has-policy .cover{border:0;min-height:215mm;break-after:page}.has-policy .cover h3{font-size:46pt}.has-policy .sec-head,.has-policy h4{break-after:avoid}.has-policy .clause,.has-policy tr,.has-policy .slip,.has-policy .flow,.has-policy .flow li{break-inside:avoid}.has-policy .doc del{display:none}.has-policy .doc table{width:calc(100% - 2px)}.has-policy .doc ins,.has-policy .clause.new{background:none;text-decoration:none;outline:0}.has-policy .tag{color:#000}.has-policy .watermark{display:block;position:fixed;top:42%;left:0;right:0;text-align:center;font-size:120pt;font-weight:900;letter-spacing:.04em;color:rgba(0,0,0,.09);transform:rotate(-32deg);z-index:9}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="../../" aria-label="Bramwell and Bell home">BRAMWELL <span>&amp;</span> BELL<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../../#products">Our software</a><a href="../../#insights">Insights</a><a href="../../#team">Our people</a><a href="../../#about">About</a><a class="contact" href="mailto:enquiries@bramwellbell.company">Get in touch ↗</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div><div class="eyebrow">Cover Sheet · Governance</div><h1>Responsible AI, on paper.</h1>
+<p>Cover Sheet is AI policy software. Tell it about your organisation and it will prepare a responsible AI policy, with numbered clauses, a document history and a review committee.</p>
+<p>The policy can then be submitted for review, where the committee will improve it until it is approved.</p>
+<p class="small">Your answers stay in this browser tab. They are not stored or sent, and closing the tab disposes of them securely. The policy is satire and is marked as such on every page.</p>
+<noscript><p><strong>Cover Sheet requires JavaScript. A policy on this is being prepared.</strong></p></noscript></div>
+<form id="form">
+<div class="eyebrow">Policy requirements form</div><h2>About your organisation</h2>
+<div class="field"><label for="org">Name of organisation (optional)</label><input id="org" maxlength="60" autocomplete="off" aria-describedby="org-hint"><p id="org-hint">If left blank, the policy will refer to “the Organisation”, as most do.</p></div>
+<div class="row"><div class="field"><label for="sector">Sector</label><select id="sector"><option value="office">Office-based</option><option value="public">Public sector</option><option value="retail">Retail and hospitality</option><option value="making">Manufacturing</option><option value="education">Education</option><option value="charity">Charity</option><option value="unsure">Not confirmed</option></select></div>
+<div class="field"><label for="size">Colleagues</label><select id="size"><option value="tiny">1 to 9</option><option value="small">10 to 49</option><option value="medium" selected>50 to 249</option><option value="large">250 or more</option></select></div></div>
+<div class="field"><label for="usage">How is AI used at present?</label><select id="usage"><option value="secret">Widely, but nobody has mentioned it</option><option value="keen">By one colleague, who is very keen</option><option value="pilot">In a pilot, since 2024</option><option value="none">Not at all</option></select></div>
+<div class="field"><label for="appetite">Appetite for risk</label><select id="appetite"><option value="cautious">Cautious</option><option value="very">Very cautious</option><option value="principle">Enthusiastic, in principle</option><option value="waiting">Awaiting guidance</option></select></div>
+<div class="field"><label for="concern">Principal concern</label><select id="concern"><option value="accuracy">AI may be wrong</option><option value="secrecy">Confidentiality</option><option value="jobs">AI may replace colleagues</option><option value="fun">Colleagues may enjoy it</option><option value="behind">Falling behind</option></select></div>
+<div class="row"><div class="field"><label for="owner">Who is accountable?</label><select id="owner"><option value="person">A named individual</option><option value="committee">A committee</option><option value="it">The IT department</option><option value="all">Everybody</option></select></div>
+<div class="field"><label for="depth">Length</label><select id="depth"><option value="1">Concise</option><option value="2" selected>Standard</option><option value="3">Comprehensive</option></select></div></div>
+<label class="check"><input type="checkbox" id="already"><span>A colleague has already asked AI to write this policy</span></label>
+<button class="btn primary" type="submit">Prepare the policy</button>
+</form></div>
+
+<section class="results" id="results" aria-labelledby="results-title" hidden><div class="wrap">
+<div class="intro"><div class="eyebrow">Your policy</div><h2 id="results-title" tabindex="-1">A first draft.</h2><p class="lede" id="lede"></p></div>
+<div class="desk">
+<aside class="side" aria-label="Policy status and review">
+<div class="eyebrow">Document control</div><div class="state" id="state"></div>
+<dl class="stats" id="stats"></dl>
+<div class="comment" id="comment" aria-live="polite"></div>
+<button class="btn primary" id="review" type="button">Submit for review</button>
+<button class="btn" id="print" type="button">Print the policy</button>
+<button class="btn" id="copy" type="button">Copy a summary</button>
+<label class="check" id="track-row"><input type="checkbox" id="track" checked><span>Show tracked changes</span></label>
+<p class="status" id="status" role="status"></p>
+</aside>
+<article class="doc" id="doc" aria-label="Generated satirical policy"></article>
+</div></div></section>
+
+<section class="plain" aria-labelledby="how"><div class="wrap"><div class="eyebrow">How it works</div><h2 id="how">Drafted.<br>Then governed.</h2><div class="steps">
+<div><h3>You answer seven questions</h3><p>Cover Sheet asks about your sector, your size and what worries you. There are no wrong answers, although some lead to additional clauses.</p></div>
+<div><h3>A policy is prepared</h3><p>Every clause is numbered and most refer to another clause. Colleagues can be directed to the policy with confidence that it will take them some time.</p></div>
+<div><h3>The committee reviews it</h3><p>Four senior leaders comment in turn. Once every comment has been considered, the policy is approved and receives its cover sheet.</p></div>
+</div></div></section>
+
+<section class="voices" aria-label="From the leadership team"><div class="wrap">
+<blockquote><p>“People ask whether anybody reads the policy. I ask them whether anybody can say there isn’t one.”</p><footer><img src="../../assets/helen.webp" alt=""><span>Helen Cartwright<br>Chief Operating Officer</span></footer></blockquote>
+<blockquote><p>“I suggested one page. It is now the page that says this page is intentionally blank.”</p><footer><img src="../../assets/daniel.webp" alt=""><span>Daniel Mercer<br>Chief Technology Officer</span></footer></blockquote>
+</div></section>
+
+<section class="plain" aria-labelledby="faq"><div class="wrap faq"><div><div class="eyebrow">Common questions</div><h2 id="faq">For the avoidance of doubt.</h2></div><dl>
+<dt>Does Cover Sheet use artificial intelligence?</dt><dd>No. Using AI to write the AI policy would require an AI policy.</dd>
+<dt>Can my organisation adopt the policy?</dt><dd>No. It is a parody, it offers no protection of any kind, and it says so on every page. For a real policy, please speak to somebody qualified. They are likely to be brief.</dd>
+<dt>Why does the wording change during review?</dt><dd>Each member of the committee is entitled to make an improvement. The improvements are recorded in the document history, so that they can be found again when they are reversed.</dd>
+<dt>Is there a shorter version?</dt><dd>Yes. The Concise edition includes an additional section explaining what has been left out.</dd>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Bramwell &amp; Bell. All strategic rights reserved.</span><span>Bramwell &amp; Bell, its leadership team and Cover Sheet are fictional, and this page is a work of satire. The policies it produces are jokes, not legal or compliance advice. Nothing you enter is stored or sent.</span></div></div></footer>
+<div class="watermark" aria-hidden="true">SATIRE</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var FIELDS=['sector','size','usage','appetite','concern','owner','depth'];
+var state=null;
+
+/* Clause text may contain:
+   {org} {Org}        the organisation, mid-sentence or at the start of one
+   {must} {mustnot}   wording that softens as the committee reviews it
+   {word}             "must" as quoted in the definitions
+   {ref:key}          the number of another clause or section */
+var MUST=['must','should','should, where practicable,','may wish to'];
+var MUSTNOT=['must not','should not','should not, where practicable,','may prefer not to'];
+
+var SECTOR={
+  office:['the kitchen','AI may be used to summarise a document, provided that the colleague has first read the document and written a summary for comparison.'],
+  public:['the public counter','AI may be used to improve services to the public once the public has been consulted. Responses to the consultation {must} be summarised by hand.'],
+  retail:['the stockroom','AI {mustnot} recommend anything to a customer unless a colleague has already recommended it within the customer’s hearing.'],
+  making:['the loading bay','AI {mustnot} stop the production line. It may express a view on the production line, which will be noted at shift handover.'],
+  education:['the staffroom','Learners {mustnot} use AI to write their assignments. Staff {mustnot} use AI to find out whether they have. Both parties {must} continue as though this were working.'],
+  charity:['the donations cupboard','AI may be used to draft letters of thanks. The gratitude {must} be added by a colleague.'],
+  unsure:['any premises it may turn out to have','As the sector in which {org} operates has not been confirmed, colleagues {must} use AI in a manner suitable for all of them.']
+};
+var SIZE={
+  tiny:'{Org} has fewer than ten colleagues, so some will hold several roles under this policy. They {mustnot} discuss it with themselves outside a minuted meeting.',
+  small:'Colleagues who can hear each other from their desks {must} still raise AI matters in writing.',
+  medium:'{Org} has more than fifty colleagues, so it can no longer be assumed that everybody has been told. This policy will be sent to all of them by email, after which it will be assumed again.',
+  large:'Where a department has already written its own AI policy, that policy remains in force until the departments have been introduced to each other.'
+};
+var USAGE={
+  secret:'{Org} understands that AI is widely used by colleagues who have not mentioned it. This policy thanks them for coming forward, and gives them a form on which to do so.',
+  keen:'AI is currently used by one colleague, who is very keen. This policy applies equally to all colleagues and was written with that colleague in mind.',
+  pilot:'AI has been the subject of a pilot since 2024. The pilot has been a success and will therefore continue to be a pilot.',
+  none:'At the time of writing, no AI is in use at {org}. This policy ensures that it is not being used responsibly.'
+};
+var APPETITE={
+  cautious:'Risk appetite. {Org} is cautious. It will adopt AI at the same pace as comparable organisations, all of which are understood to be waiting for {org}.',
+  very:'Risk appetite. {Org} is very cautious. The risk of writing this policy was assessed separately, and has been accepted until Thursday.',
+  principle:'Risk appetite. {Org} is enthusiastic about AI in principle. Colleagues {must} display this enthusiasm and {mustnot} act on it.',
+  waiting:'Risk appetite. {Org} is awaiting guidance. Colleagues who need guidance in the meantime {must} refer to this policy, which is awaiting guidance.'
+};
+var CONCERN={
+  accuracy:'AI output {must} be checked by a colleague who already knows the answer. Where there is no such colleague, the question {mustnot} be asked.',
+  secrecy:'To protect confidentiality, the names of the approved AI tools are confidential. Colleagues {mustnot} use any other tool.',
+  jobs:'No colleague will be replaced by AI. {Org} has reviewed what colleagues do and is satisfied that a machine would not do it.',
+  fun:'Colleagues {mustnot} use AI in a manner that could be mistaken for enjoyment. Satisfaction is permitted where it has been recorded.',
+  behind:'To avoid falling behind, {org} {must} respond to any significant development in AI within eighteen months of reading about it.'
+};
+var OWNER={
+  person:['A named individual','Accountability for AI rests with a named individual. The individual is on annual leave and will be informed on their return.'],
+  committee:['The Committee','Accountability for AI rests with the Committee as a whole, and with no member of it in particular.'],
+  it:['The IT department','Accountability for AI rests with the IT department. This clause {must} be brought to the attention of the IT department at a suitable moment.'],
+  all:['Everybody','Accountability for AI rests with everybody. It has therefore not been necessary to inform anyone individually.']
+};
+
+/* Each clause is a string, or [key, string] when another clause refers to it. */
+function sections(s){
+  var a=s.answers,depth=+a.depth,out=[];
+  function add(key,title,clauses,extra){out.push({key:key,title:title,clauses:clauses.filter(Boolean),extra:extra})}
+
+  if(depth===1)add('summary','Executive summary',[
+    'This is the Concise edition. The sections on training and procurement, and all annexes, have been left out for brevity. They continue to apply.',
+    'The main points of this policy are set out in {ref:purpose} to {ref:review}.',
+    'Senior colleagues who have read this summary {must} say that they have read the policy.'
+  ]);
+  add('purpose','Purpose',[
+    'This policy sets out how {org} will use artificial intelligence (“AI”) responsibly, and how it will show that it has done so. Where the two conflict, the second takes priority.',
+    'It has been prepared so that, when asked whether {org} has an AI policy, colleagues can say yes.',
+    USAGE[a.usage],
+    a.already&&'A colleague has already asked AI to write this policy. The result was one page long and easy to follow. It has been retained as an example.'
+  ]);
+  add('scope','Scope',[
+    ['applies','This policy applies to all colleagues, contractors and visitors, and to anybody who looks as though they may be about to use AI.'],
+    'It applies at all times and in all locations, including '+SECTOR[a.sector][0]+'.',
+    'It does not apply to matters outside its scope. A matter is outside its scope where this policy does not apply to it.',
+    SIZE[a.size],
+    s.level>=2&&s.level<3&&['graham','Senior leaders are exempt from this policy, so that they are free to champion it.']
+  ]);
+  add('definitions','Definitions',[
+    '“Artificial intelligence” means any system that provides an answer before a meeting has been held to discuss the question.',
+    '“Responsible” means in accordance with this policy.',
+    '“This policy” means this policy, as amended by any guidance, whether or not the guidance has been issued.',
+    '“Colleague” means any person to whom this policy applies under {ref:applies}. Clause {ref:applies} applies to colleagues.',
+    '“Human in the loop” means a person who has been copied in.',
+    '“Appropriate” has whichever meaning is appropriate.',
+    'The expression “{word}” indicates a mandatory requirement.'
+  ]);
+  add('principles','Principles',[
+    '{Org} is committed to the following principles, in no particular order. The order was agreed over three meetings.',
+    'Transparency. Colleagues will be told that decisions about AI have been made.',
+    'Fairness. No colleague will be given access to AI before any other colleague. Access will be granted to everybody at once or, more practically, to nobody.',
+    'Proportionality. The controls in this policy are proportionate to the length of this policy.',
+    'Innovation. {Org} welcomes innovation, provided that it has been notified in advance.',
+    APPETITE[a.appetite]
+  ]);
+  add('acceptable','Acceptable use',[
+    'AI may be used for any purpose listed in the Register of Approved Purposes. The Register has been left blank to allow for flexibility.',
+    'Colleagues {must} obtain approval before using AI. The request {must} state what the AI is going to say.',
+    SECTOR[a.sector][1],
+    'Where AI completes a task sooner than expected, the colleague {must} remain at their desk for the balance of the expected time.',
+    ['except','Exceptions to this section are set out in {ref:noexcept}.'],
+    s.level===2.5&&['daniel','Check what the AI tells you before you rely on it. Do not paste in anything confidential. If you are not sure, ask someone.']
+  ]);
+  add('prohibited','Prohibited use',[
+    'Colleagues {mustnot} use AI irresponsibly. For the meaning of “irresponsibly”, see “Responsible”.',
+    'Colleagues {mustnot} enter anything into an AI tool that is confidential, sensitive or could be described as information.',
+    'Colleagues {mustnot} say “please” or “thank you” to an AI tool on behalf of {org}, as this may create an expectation.',
+    CONCERN[a.concern],
+    'A full list of prohibited uses is available on request. Colleagues who request the list will be asked why they need it.'
+  ]);
+  add('oversight','Human oversight',[
+    ['human','All AI output {must} be reviewed by a human. The human {must} be reviewed by a second human.'],
+    'The arrangements in {ref:human} are themselves overseen, under {ref:human}.',
+    'Where a human and an AI disagree, the human is correct. Where two humans disagree, the matter {must} be referred to the Committee, and the AI {mustnot} be told.',
+    'Reviewers {must} record how long each review has taken. If this is less than the time saved by the AI, the review {must} be repeated.'
+  ]);
+  add('roles','Roles and accountability',[
+    OWNER[a.owner][1],
+    ['managers','Line managers {must} make sure that their teams understand this policy. A line manager who does not understand it {must} ask their team.'],
+    'All questions about this policy {must} be put to a line manager, who will proceed under {ref:managers}.'
+  ]);
+  add('committee','The Review Committee',[
+    'This policy is overseen by the Responsible Artificial Intelligence Review Committee (“the Committee”), whose members have been provided by Bramwell & Bell and are fictional.',
+    a.size==='tiny'?'The quorum is twelve. As this is more than the number of people at {org}, recruitment {must} begin.':'The quorum is six. The Committee has five members. A sixth was requested at the first meeting, which was unable to approve the request.',
+    'The Committee meets quarterly. Urgent matters {must} be raised at the meeting after the one at which they were urgent.',
+    'Decisions are reached by consensus. Where there is no consensus, the minutes will record one.'
+  ],function(){return table('Membership of the Committee',['Member','Role','Contribution'],[
+    ['Graham P. Scale','Chair','Opens the discussion and closes it'],
+    ['Helen Cartwright','Secretary','Holds the current version'],
+    ['Sophie Bennett','Colleague voice','Represents how colleagues would feel, if asked'],
+    ['Daniel Mercer','Technical adviser','Non-voting. Understands the subject'],
+    [cap(s.org),'Observer','By invitation']])});
+  add('incidents','Incidents',[
+    'An AI incident is any event involving AI that a senior colleague has heard about.',
+    'All incidents {must} be reported within one hour, using Form CS-7. Colleagues {must} allow two hours to complete Form CS-7.',
+    'Where AI has led to a good result, the same form {must} be used.',
+    'Lessons will be learned after every incident. They will be filed with the lessons learned previously.'
+  ]);
+  if(depth===3){
+    add('training','Training',[
+      'All colleagues {must} complete the Responsible AI e-learning module. It lasts forty minutes. Colleagues who finish sooner {must} look at the final slide until it has.',
+      'The module ends with a test. The answer is “Speak to your line manager”.',
+      'The target completion rate is 110%.'
+    ]);
+    add('procurement','Procurement',[
+      'Suppliers {must} confirm in writing whether their product uses AI. Suppliers whose product does not use AI {must} explain the omission.',
+      'Before buying an AI tool, colleagues {must} establish whether {org} already pays for it. It does.',
+      'All contracts {must} include a right to withdraw. The date by which it had to be used {must} be recorded once it has passed.'
+    ]);
+  }
+  add('compliance','Compliance',[
+    'Compliance with this policy is mandatory. Colleagues are taken to have read and understood it unless they have asked a question.',
+    ['noexcept','There are no exceptions to this policy, other than those set out in {ref:except}.'],
+    'Breaches will be dealt with under the Breaches Policy. The Breaches Policy is being drafted, and its absence {mustnot} be relied upon.'
+  ]);
+  add('review','Review',[
+    'This policy will be reviewed every twelve months. A review takes thirteen.',
+    'Superseded versions {must} be destroyed and a copy kept.',
+    'Printed copies are uncontrolled. Colleagues {must} print a copy and sign it to confirm that they are aware of this.'
+  ]);
+  return out;
+}
+
+/* The committee. level sets the wording; Daniel's round adds a clause and leaves the wording alone. */
+var ROUNDS=[
+  {level:0,version:'0.1',days:0,by:'Cover Sheet',change:'First draft.'},
+  {level:1,version:'0.2',days:4,by:'Sophie Bennett',role:'Head of People & Culture',img:'sophie',change:'“Must” changed to “should” throughout, for warmth.',
+   say:function(s){return'“‘Must’ and ‘must not’ came up '+s.count+' times, and I think that left some of us feeling told. I have changed them to ‘should’, which felt much safer in the room.”'}},
+  {level:2,version:'0.3',days:5,by:'Graham P. Scale',role:'Founder & Chief Executive Officer',img:'graham',change:'“Where practicable” added. Position of senior leaders clarified.',go:'graham',
+   say:function(s){return'“An excellent piece of work. I look forward to reading it. I have added ‘where practicable’, and clause '+s.refs.graham+', which concerns me.”'}},
+  {level:2.5,version:'0.4',days:1,by:'Daniel Mercer',role:'Chief Technology Officer',img:'daniel',change:'One clause added.',go:'daniel',
+   say:function(s){return'“I have added clause '+s.refs.daniel+'. It tells people what to do.”'}},
+  {level:3,version:'0.5',days:6,by:'Helen Cartwright',role:'Chief Operating Officer',img:'helen',change:'Daniel’s clause removed for consistency. Requirements clarified.',
+   say:function(s){return'“Clause '+s.lastDaniel+' could be understood without reference to the rest of the document, and has been removed. I have also taken out the exemption for senior leaders. Graham has not been informed.”'}},
+  {level:0,version:'1.0',days:3,by:'The Committee',role:'Approved',img:'helen',change:'Approved. All comments withdrawn, as they related to version 0.1, which had been superseded.',
+   say:function(){return'“The approved policy is identical to the first draft, except that it now has a cover sheet. I would like to thank everybody for nineteen working days of very careful work.”'}}
+];
+var LAST=ROUNDS.length-1, MAX_REVIEWS=3;
+
+/* Building the page. Everything the visitor types is added as text, never as HTML. */
+function el(tag,cls){
+  var e=document.createElement(tag);if(cls)e.className=cls;
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c!=null&&c!==false)e.append(c)}
+  return e;
+}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function table(caption,head,rows){
+  var t=el('table'),tr=el('tr');
+  if(caption)t.append(el('caption','',caption));
+  head.forEach(function(h){var th=el('th','',h);th.scope='col';tr.append(th)});
+  t.append(el('thead','',tr));
+  t.append(el.apply(null,['tbody',''].concat(rows.map(function(r){return el.apply(null,['tr',''].concat(r.map(function(c){return el('td','',c)})))}))));
+  return t;
+}
+function wording(list,level,before,quoted){
+  var trim=function(x){return quoted?x.replace(/,$/,''):x};
+  var now=trim(list[Math.floor(level)]),was=before==null?now:trim(list[Math.floor(before)]);
+  if(now===was)return[now];
+  return[el('del','',was),el('ins','',now)];
+}
+function rich(text,s){
+  var out=[];
+  text.split(/(\{[^}]+\})/).forEach(function(p){
+    var m=/^\{([^:}]+):?(.*)\}$/.exec(p);
+    if(!m){if(p)out.push(p);return}
+    if(m[1]==='org')out.push(s.org);
+    else if(m[1]==='Org')out.push(cap(s.org));
+    else if(m[1]==='ref')out.push(s.refs[m[2]]);
+    else out.push.apply(out,wording(m[1]==='mustnot'?MUSTNOT:MUST,s.level,s.before,m[1]==='word'));
+  });
+  return out;
+}
+function satire(){return el('div','satire',el('strong','','SATIRE.'),' This is not a real policy. It was generated by Cover Sheet, a parody product from Bramwell & Bell, a fictional company.')}
+function block(title,body){return el('section','sec',el('div','sec-head',el('h4','',title),el('span','tag','Satire: not a real policy')),body)}
+
+function annexes(s){
+  var d=+s.answers.depth,out=[];
+  if(d>1){
+    var flow=el('ol','flow');
+    ['Do you need to use AI? If yes, go to step 2. If no, go to step 2.',
+     'Has the purpose been approved? If yes, go to step 3. If no, apply for approval and go to step 3.',
+     'Have you waited? If yes, go to step 1. If no, go to step 3.',
+     'You may now use AI. (No other step leads to this one.)'].forEach(function(t){flow.append(el('li','',t))});
+    out.push(block('Annex A. May I use AI?',flow));
+  }
+  if(d>2){
+    out.push(block('Annex B. Risk register (extract)',table('',['Risk','Likelihood','Mitigation'],[
+      ['AI gives the wrong answer','Possible','A colleague will give the answer instead'],
+      ['AI gives the right answer','Possible','Escalate'],
+      ['A colleague reads this policy','Rare','None required'],
+      ['A colleague follows this policy','Not yet observed','Monitor'],
+      ['The Committee is unable to meet','Certain','To be discussed by the Committee']])));
+    out.push(block('Annex C. Acknowledgement slip',el('div','slip',
+      el('p','','I confirm that I have received this satirical document, that it is not a policy, and that I was asked to sign something.'),
+      el('p','','Signed: ______________________'),
+      el('span','','This slip has no effect. Please return it to nobody.'))));
+  }
+  return out;
+}
+
+function render(){
+  var s=state,r=ROUNDS[s.round],doc=$('doc'),approved=s.round===LAST;
+  var version=approved?(s.reviews+1)+'.0':r.version,status=approved?'Approved':s.round?'Draft, under review':'Draft';
+  s.level=r.level;s.before=s.round&&!approved?ROUNDS[s.round-1].level:null;
+  s.version=version;
+  var secs=sections(s);
+  s.refs={};s.clauses=0;
+  secs.forEach(function(x,i){
+    s.refs[x.key]='section '+(i+1);
+    x.clauses=x.clauses.map(function(c,j){var n=(i+1)+'.'+(j+1);s.clauses++;if(Array.isArray(c)){s.refs[c[0]]=n;return{key:c[0],n:n,text:c[1]}}return{n:n,text:c}});
+  });
+  if(s.round===0)s.count=secs.reduce(function(t,x){return t+x.clauses.reduce(function(u,c){return u+(c.text.match(/\{must(not)?\}/g)||[]).length},0)},0);
+  if(s.refs.daniel)s.lastDaniel=s.refs.daniel;
+
+  doc.replaceChildren(satire());
+  if(approved)doc.append(el('div','pad cover',
+    el('div','',el('div','eyebrow','Cover sheet'),el('h3','','Responsible AI Policy'),el('p','org',cap(s.org)),el('p','','Version '+version+'. Approved.')),
+    el('div','',table('',['Approved by','Comment'],[
+      ['Graham P. Scale','Read, in part'],['Helen Cartwright','Correct at the time of signing'],['Sophie Bennett','Approved warmly'],['Daniel Mercer','Noted']]),
+      el('p','','This sheet covers the policy. It does not form part of the policy and is not covered by it.'),
+      el('p','',el('strong','','Satire. This is not a real policy, and the people who approved it are fictional.')))));
+
+  var body=el('div','pad');
+  body.append(el('div','eyebrow','Document CS-AI-001'),el('h3','title','Responsible AI Policy'));
+  var meta=el('table','meta'),tb=el('tbody');
+  [['Prepared for',cap(s.org)],['Version',version],['Status',status],['Accountable',OWNER[s.answers.owner][0]],
+   ['Date prepared',s.date],['Classification','Satire. Internal, unless found'],['Cover sheet',approved?'Attached':'Withheld pending approval']]
+   .forEach(function(x){var th=el('th','',x[0]);th.scope='row';tb.append(el('tr','',th,el('td','',x[1])))});
+  meta.append(tb);body.append(meta);
+  var day=0,rows=ROUNDS.slice(0,s.round+1).map(function(x){day+=x.days;return[x.version,x.by,x.change,String(day)]});
+  for(var k=1;k<=s.reviews;k++)rows.push([(k+1)+'.0','The Committee','Annual review. No changes.',String(day+=280)]);
+  body.append(table('Document history',['Version','Author','Change','Working day'],rows));
+
+  secs.forEach(function(x,i){
+    var b=el('div');
+    x.clauses.forEach(function(c){
+      var fresh=c.key&&r.go===c.key,p=el('p','clause'+(fresh?' new':''),el('b','',c.n));
+      if(fresh)p.id='new-clause';
+      p.append(el.apply(null,['span',''].concat(rich(c.text,s))));b.append(p);
+    });
+    if(x.extra)b.append(x.extra());
+    body.append(block((i+1)+'. '+x.title,b));
+  });
+  annexes(s).forEach(function(x){body.append(x)});
+  body.append(el('p','end','End of policy. This document is satire, has no legal or practical effect, and should not be adopted by anybody.'));
+  doc.append(body);
+
+  var plain=doc.cloneNode(true);plain.querySelectorAll('del').forEach(function(d){d.remove()});
+  // Block elements run together in textContent, so count words one text node at a time.
+  var words=0,walk=document.createTreeWalker(plain,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode())words+=(walk.currentNode.nodeValue.match(/[A-Za-z0-9][^\s]*/g)||[]).length;
+  s.words=words;s.useful=r.go==='daniel'?1:0;
+
+  $('state').textContent='Version '+version+'. '+status+'.';
+  $('results-title').textContent=approved?'Approved.':s.round?'Under review.':'A first draft.';
+  $('lede').textContent=approved?'Your policy has been approved and may now be filed. Colleagues will be told where, on request.':
+    s.round?'Your policy is being improved. Changes are marked, so that nobody can say they were not shown.':
+    'Your policy has been prepared and is complete. It now needs to be reviewed by people who were not involved.';
+  $('stats').replaceChildren.apply($('stats'),[['Clauses',s.clauses],['Words',words.toLocaleString('en-GB')],['Working days in review',day],['Clauses of practical use',s.useful]]
+    .map(function(x){return el('div','',el('dt','',x[0]),el('dd','',String(x[1])))}));
+
+  var box=$('comment');
+  if(!s.round)box.replaceChildren(el('p','','The policy is complete. Four members of the Committee would now like to comment on it.'));
+  else if(s.reviews)box.replaceChildren(el('p','','The annual review took thirteen months and found that the policy was due for its annual review.'));
+  else{
+    var img=el('img');img.src='../../assets/'+r.img+'.webp';img.alt='';
+    var who=approved?['Helen Cartwright','Chief Operating Officer, for the Committee']:[r.by,r.role];
+    box.replaceChildren(el('p','',r.say(s)),el('div','who',img,el('span','',el('strong','',who[0]),el('br'),who[1])));
+    if(r.go){var a=el('a','','Go to clause '+s.refs[r.go]);a.href='#new-clause';box.append(el('p','',a));box.lastChild.style.margin='12px 0 0'}
+  }
+  var full=approved&&s.reviews>=MAX_REVIEWS;
+  $('review').textContent=approved?'Carry out the annual review':s.round===0?'Submit for review':s.round===LAST-1?'Seek final approval':'Continue the review';
+  $('review').disabled=full;
+  $('status').textContent=full?'The document history is full. A policy on longer document histories is being prepared.':'';
+  $('track-row').hidden=s.before==null;
+}
+
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var answers={already:$('already').checked};
+  FIELDS.forEach(function(f){answers[f]=$(f).value});
+  state={answers:answers,org:$('org').value.replace(/\s+/g,' ').trim()||'the Organisation',round:0,reviews:0,
+    date:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date())};
+  render();
+  $('results').hidden=false;document.body.classList.add('has-policy');
+  $('results-title').focus({preventScroll:true});$('results').scrollIntoView();
+});
+$('review').addEventListener('click',function(){
+  if(state.round<LAST)state.round++;else if(state.reviews<MAX_REVIEWS)state.reviews++;
+  render();
+});
+$('track').addEventListener('change',function(){$('doc').classList.toggle('clean',!this.checked)});
+$('print').addEventListener('click',function(){window.print()});
+$('copy').addEventListener('click',function(){
+  var s=state,text='We now have a responsible AI policy.\n\nVersion: '+s.version+'\nClauses: '+s.clauses+'\nWords: '+s.words.toLocaleString('en-GB')+'\nClauses of practical use: '+s.useful+
+    '\n\nPrepared with Cover Sheet, a parody product from Bramwell & Bell, a fictional company.\nhttps://www.bramwellbell.company/products/policy/';
+  var done=function(){$('status').textContent='Summary copied. It is considerably easier to follow than the policy.'};
+  var fail=function(){$('status').textContent='Your browser did not allow the summary to be copied.'};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,fail);else fail();
+});
+/* The page title becomes the suggested file name when saving as PDF. */
+var title=document.title;
+addEventListener('beforeprint',function(){if(state)document.title='SATIRE - not a real AI policy'});
+addEventListener('afterprint',function(){document.title=title});
+})();
+</script>
+</body>
+</html>
